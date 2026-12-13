@@ -1,0 +1,1629 @@
+[
+  {
+    "id": "DAO_ON_LA",
+    "name": "Đạo ôn lá",
+    "name_en": "Leaf blast",
+    "agent": "Magnaporthe oryzae (Pyricularia oryzae)",
+    "group": "Nấm",
+    "parts": [
+      "Lá"
+    ],
+    "stages": [
+      "Mạ",
+      "Đẻ nhánh",
+      "Đứng cái – làm đòng"
+    ],
+    "required": [
+      {
+        "code": "vet_thoi",
+        "weight": 0.34,
+        "label": "Vết hình thoi, hai đầu nhọn (mắt én)"
+      },
+      {
+        "code": "tam_xam_trang",
+        "weight": 0.28,
+        "label": "Tâm vết xám trắng hoặc xám tro"
+      }
+    ],
+    "support": [
+      {
+        "code": "vien_nau_do",
+        "weight": 0.12,
+        "label": "Viền nâu đỏ"
+      },
+      {
+        "code": "bo_phan_la",
+        "weight": 0.08,
+        "label": "Nằm trên phiến lá"
+      },
+      {
+        "code": "stage_ma",
+        "weight": 0.08,
+        "label": "Giai đoạn mạ"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.1,
+        "label": "Giai đoạn đẻ nhánh"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.08,
+        "label": "Giai đoạn làm đòng"
+      },
+      {
+        "code": "am_suong",
+        "weight": 0.12,
+        "label": "Ẩm cao, sương mù, trời mát"
+      },
+      {
+        "code": "thua_dam",
+        "weight": 0.1,
+        "label": "Bón thừa đạm"
+      },
+      {
+        "code": "sa_day",
+        "weight": 0.06,
+        "label": "Ruộng sạ dày"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "gion_dich",
+        "weight": -0.45,
+        "label": "Có giọt dịch vi khuẩn — nghiêng về bạc lá"
+      },
+      {
+        "code": "vet_tron",
+        "weight": -0.28,
+        "label": "Vết tròn đều — nghiêng về đốm nâu"
+      },
+      {
+        "code": "khong_co_vet",
+        "weight": -0.5,
+        "label": "Không có vết bệnh định hình"
+      }
+    ],
+    "confuse_with": [
+      "Đốm nâu",
+      "Bạc lá"
+    ],
+    "how_to_separate": "Đạo ôn lá có vết thoi, tâm xám, viền nâu. Đốm nâu tròn hoặc bầu dục hơn, không nhọn hai đầu. Bạc lá chạy dọc mép lá theo đường gợn sóng và có giọt dịch vàng buổi sáng.",
+    "harm": "Cháy lá, giảm diện tích quang hợp. Nếu lên cổ bông có thể mất trắng.",
+    "do_now": [
+      "Ngưng bón đạm, không để ruộng khô nứt rồi bón thúc đạm.",
+      "Giữ nước đều, hợp lý.",
+      "Khi bệnh chớm, phun hoạt chất đặc trị đạo ôn như tricyclazole hoặc một hỗn hợp azoxystrobin + difenoconazole theo hướng dẫn nhãn và cán bộ BVTV.",
+      "Nhổ tỉa ổ bệnh nếu mới xuất hiện từng chòm."
+    ],
+    "avoid": [
+      "Bón thêm ure khi lá đang cháy.",
+      "Phun phân bón lá đạm."
+    ],
+    "source": "IRRI Rice Doctor — Blast; hướng dẫn BVTV Việt Nam về đạo ôn lá",
+    "image": "images/dao_on_la.jpg",
+    "image_kind": "photo",
+    "credit": "Vết bệnh hình thoi, tâm xám tro, viền nâu sẫm trên phiến lá; nặng làm cháy lụi lá, chòm lụi trong ruộng khi trời âm u, ẩm ướt, bón dư đạm."
+  },
+  {
+    "id": "DAO_ON_CO_BONG",
+    "name": "Đạo ôn cổ bông",
+    "name_en": "Neck blast",
+    "agent": "Magnaporthe oryzae",
+    "group": "Nấm",
+    "parts": [
+      "Cổ bông",
+      "Cổ gié",
+      "Đốt thân"
+    ],
+    "stages": [
+      "Làm đòng",
+      "Trỗ – ngậm sữa"
+    ],
+    "required": [
+      {
+        "code": "co_bong_thot",
+        "weight": 0.36,
+        "label": "Cổ bông nâu đen, thắt lại"
+      },
+      {
+        "code": "bo_phan_co_bong",
+        "weight": 0.22,
+        "label": "Hại tại cổ bông hoặc cổ gié"
+      }
+    ],
+    "support": [
+      {
+        "code": "bong_bac",
+        "weight": 0.16,
+        "label": "Bông bạc trắng, hạt lép"
+      },
+      {
+        "code": "stage_tro",
+        "weight": 0.12,
+        "label": "Giai đoạn trỗ"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.08,
+        "label": "Giai đoạn làm đòng"
+      },
+      {
+        "code": "am_suong",
+        "weight": 0.12,
+        "label": "Trời âm u, ẩm cao lúc trỗ"
+      },
+      {
+        "code": "thua_dam",
+        "weight": 0.08,
+        "label": "Thừa đạm"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": 0.08,
+        "label": "Trước đó có đạo ôn lá"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "hat_hoa_cuc",
+        "weight": -0.4,
+        "label": "Hạt biến thành cục nấm — hoa cúc"
+      },
+      {
+        "code": "bong_nghen",
+        "weight": -0.22,
+        "label": "Bông không thoát — nghiêng thối bẹ"
+      }
+    ],
+    "confuse_with": [
+      "Lem lép hạt",
+      "Thối bẹ"
+    ],
+    "how_to_separate": "Đạo ôn cổ bông thắt đúng cổ bông, bông gãy và bạc từng phần. Lem lép chỉ đổi màu vỏ hạt, cổ bông vẫn lành. Thối bẹ làm bông nghẹn trong bẹ lá đòng.",
+    "harm": "Bông gãy, lép, giảm năng suất rất mạnh nếu trùng lúc trỗ.",
+    "do_now": [
+      "Phun phòng trước và ngay sau trỗ nếu ruộng đã có đạo ôn lá hoặc thời tiết âm u.",
+      "Ưu tiên hoạt chất tricyclazole hoặc hỗn hợp có difenoconazole theo khuyến cáo địa phương.",
+      "Không bón đạm muộn."
+    ],
+    "avoid": [
+      "Chờ bông bạc hàng loạt mới xử lý.",
+      "Bón đạm lai rai lúc trỗ."
+    ],
+    "source": "IRRI Rice Doctor — Blast (neck); khuyến nông về đạo ôn cổ bông",
+    "image": "images/dao_on_co_bong.png",
+    "image_kind": "diagram",
+    "credit": "Cổ bông xuất hiện vết nâu đen, thối nhũn, làm gãy gục cổ bông, hạt lép lửng hoặc trắng bông, gây thất thu nặng."
+  },
+  {
+    "id": "KHO_VAN",
+    "name": "Khô vằn",
+    "name_en": "Sheath blight",
+    "agent": "Rhizoctonia solani",
+    "group": "Nấm",
+    "parts": [
+      "Bẹ lá",
+      "Phiến lá"
+    ],
+    "stages": [
+      "Đẻ nhánh",
+      "Làm đòng",
+      "Trỗ"
+    ],
+    "required": [
+      {
+        "code": "van_bau_duc",
+        "weight": 0.36,
+        "label": "Vết bầu dục, sau loang thành vằn như đám mây"
+      },
+      {
+        "code": "sat_mat_nuoc",
+        "weight": 0.26,
+        "label": "Khởi phát ở bẹ lá sát mặt nước"
+      }
+    ],
+    "support": [
+      {
+        "code": "bo_phan_be_la",
+        "weight": 0.1,
+        "label": "Nằm trên bẹ lá"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.08,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.1,
+        "label": "Làm đòng"
+      },
+      {
+        "code": "sa_day",
+        "weight": 0.12,
+        "label": "Sạ dày"
+      },
+      {
+        "code": "thua_dam",
+        "weight": 0.1,
+        "label": "Thừa đạm"
+      },
+      {
+        "code": "ung",
+        "weight": 0.06,
+        "label": "Ruộng ẩm, kín gió"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "bong_nghen",
+        "weight": -0.2,
+        "label": "Bông nghẹn cao trên cây — nghiêng thối bẹ"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": -0.25,
+        "label": "Vết thoi trên lá — không phải khô vằn"
+      }
+    ],
+    "confuse_with": [
+      "Thối bẹ",
+      "Thối thân"
+    ],
+    "how_to_separate": "Khô vằn bắt đầu thấp, sát nước, vết loang nối nhau. Thối bẹ nằm ở bẹ lá đòng và cản bông trỗ. Thối thân làm ruột lóng mục, cây đổ.",
+    "harm": "Lá chết sớm, hạt lép; năng suất giảm rõ trên ruộng dày và thừa đạm.",
+    "do_now": [
+      "Rút nước xen kẽ, giảm ẩm gốc.",
+      "Ngưng đạm.",
+      "Phun hoạt chất hexaconazole, propiconazole hoặc validamycin khi vết bệnh leo khỏi bẹ lá gốc."
+    ],
+    "avoid": [
+      "Giữ nước sâu liên tục khi bệnh đang leo.",
+      "Sạ dày hơn vụ sau trên ruộng đã bệnh nặng."
+    ],
+    "source": "IRRI Rice Doctor — Sheath blight; tài liệu khô vằn ở Việt Nam",
+    "image": "images/kho_van.jpg",
+    "image_kind": "photo",
+    "credit": "Vết bệnh loang lổ hình đám mây hoặc vằn da hổ, viền nâu đậm, tâm xám nhạt ở bẹ lá gần mặt nước rồi lan lên lá đòng; gặp ẩm độ cao dễ làm khô bẹ, rạp đổ."
+  },
+  {
+    "id": "DOM_NAU",
+    "name": "Đốm nâu",
+    "name_en": "Brown spot",
+    "agent": "Bipolaris oryzae",
+    "group": "Nấm",
+    "parts": [
+      "Lá",
+      "Hạt"
+    ],
+    "stages": [
+      "Mạ",
+      "Đẻ nhánh",
+      "Làm đòng",
+      "Chín"
+    ],
+    "required": [
+      {
+        "code": "vet_tron",
+        "weight": 0.34,
+        "label": "Đốm tròn hoặc bầu dục"
+      },
+      {
+        "code": "vien_nau_do",
+        "weight": 0.24,
+        "label": "Viền nâu đỏ, tâm nâu hoặc xám"
+      }
+    ],
+    "support": [
+      {
+        "code": "bo_phan_la",
+        "weight": 0.08,
+        "label": "Trên lá"
+      },
+      {
+        "code": "hat_lem",
+        "weight": 0.1,
+        "label": "Vỏ hạt có đốm nâu"
+      },
+      {
+        "code": "dat_phen",
+        "weight": 0.1,
+        "label": "Đất nghèo dinh dưỡng hoặc phèn"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.06,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.06,
+        "label": "Làm đòng"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "vet_thoi",
+        "weight": -0.4,
+        "label": "Vết nhọn hai đầu — đạo ôn"
+      },
+      {
+        "code": "tam_xam_trang",
+        "weight": -0.15,
+        "label": "Tâm xám trắng kiểu đạo ôn"
+      },
+      {
+        "code": "gion_dich",
+        "weight": -0.35,
+        "label": "Giọt dịch vi khuẩn"
+      }
+    ],
+    "confuse_with": [
+      "Đạo ôn lá"
+    ],
+    "how_to_separate": "Đốm nâu không kéo thành hình thoi nhọn. Thường đi với ruộng thiếu dinh dưỡng. Đạo ôn lan nhanh khi ẩm và thừa đạm, vết lớn hơn và nhọn hai đầu.",
+    "harm": "Lá suy, hạt lem, giảm chất lượng. Nặng trên đất kiệt.",
+    "do_now": [
+      "Bón cân đối, bổ sung kali, không để lúa đói phân.",
+      "Xử lý hạt giống vụ sau.",
+      "Nếu lá cháy nhiều, phun hoạt chất có propiconazole hoặc mancozeb theo khuyến cáo."
+    ],
+    "avoid": [
+      "Chẩn đoán nhầm đạo ôn rồi chỉ phun tricyclazole mà không cải thiện dinh dưỡng."
+    ],
+    "source": "IRRI Rice Doctor — Brown spot",
+    "image": "images/dom_nau.jpg",
+    "image_kind": "photo",
+    "credit": "Đốm tròn hoặc bầu dục nhỏ màu nâu sẫm, đôi khi có quầng vàng nhạt trên lá; thường xuất hiện nhiều trên đất bạc màu, phèn, thiếu dinh dưỡng hoặc ruộng chăm sóc kém."
+  },
+  {
+    "id": "THOI_BE",
+    "name": "Thối bẹ",
+    "name_en": "Sheath rot",
+    "agent": "Sarocladium oryzae",
+    "group": "Nấm",
+    "parts": [
+      "Bẹ lá đòng",
+      "Bông"
+    ],
+    "stages": [
+      "Làm đòng",
+      "Trỗ"
+    ],
+    "required": [
+      {
+        "code": "bong_nghen",
+        "weight": 0.36,
+        "label": "Bông nghẹn, trỗ không thoát hoặc thoát một phần"
+      },
+      {
+        "code": "vet_be_dong",
+        "weight": 0.28,
+        "label": "Vết trên bẹ lá đòng, viền nâu đỏ, tâm xám"
+      }
+    ],
+    "support": [
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.1,
+        "label": "Làm đòng"
+      },
+      {
+        "code": "stage_tro",
+        "weight": 0.1,
+        "label": "Trỗ"
+      },
+      {
+        "code": "hat_lem",
+        "weight": 0.08,
+        "label": "Hạt lép, biến màu"
+      },
+      {
+        "code": "am_suong",
+        "weight": 0.08,
+        "label": "Ẩm cao"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "sat_mat_nuoc",
+        "weight": -0.3,
+        "label": "Vết chỉ ở gốc sát nước — khô vằn"
+      },
+      {
+        "code": "hat_hoa_cuc",
+        "weight": -0.35,
+        "label": "Cục nấm hoa cúc"
+      }
+    ],
+    "confuse_with": [
+      "Khô vằn",
+      "Đạo ôn cổ bông"
+    ],
+    "how_to_separate": "Thối bẹ nằm cao, ngay bẹ ôm đòng, bông không thoát. Khô vằn nằm thấp. Đạo ôn cổ bông làm thắt cổ sau khi bông đã trỗ.",
+    "harm": "Bông thối, hạt lép, giảm chất lượng gạo.",
+    "do_now": [
+      "Phun sớm khi bẹ đòng vừa có vết, hoạt chất hexaconazole hoặc difenoconazole + propiconazole.",
+      "Ruộng thoáng, không thừa đạm."
+    ],
+    "avoid": [
+      "Nhầm với khô vằn và chỉ xử lý phần gốc."
+    ],
+    "source": "IRRI Rice Doctor — Sheath rot",
+    "image": "images/thoi_be.png",
+    "image_kind": "diagram",
+    "credit": "Bẹ lá chuyển nâu đen, thối mềm hoặc khô mục, có thể kèm mốc trắng/hồng khi ẩm cao; làm cây suy yếu, trổ thoát kém hoặc lép hạt."
+  },
+  {
+    "id": "THOI_THAN",
+    "name": "Thối thân",
+    "name_en": "Stem rot",
+    "agent": "Nakataea sigmoidea (Magnaporthe salvinii)",
+    "group": "Nấm",
+    "parts": [
+      "Gốc",
+      "Lóng thân"
+    ],
+    "stages": [
+      "Đẻ nhánh muộn",
+      "Làm đòng",
+      "Chín"
+    ],
+    "required": [
+      {
+        "code": "long_trong_thoi",
+        "weight": 0.38,
+        "label": "Chẻ thân thấy ruột lóng thâm, mục"
+      },
+      {
+        "code": "bo_phan_goc",
+        "weight": 0.2,
+        "label": "Gốc hoặc thân bị hại"
+      }
+    ],
+    "support": [
+      {
+        "code": "cay_do",
+        "weight": 0.16,
+        "label": "Cây đổ hàng loạt"
+      },
+      {
+        "code": "ung",
+        "weight": 0.1,
+        "label": "Ruộng úng, hữu cơ cao"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.08,
+        "label": "Làm đòng"
+      },
+      {
+        "code": "stage_chin",
+        "weight": 0.06,
+        "label": "Chín"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "vet_thoi",
+        "weight": -0.2,
+        "label": "Chỉ có vết lá hình thoi"
+      },
+      {
+        "code": "la_xoan",
+        "weight": -0.25,
+        "label": "Lá xoắn — bệnh virus"
+      }
+    ],
+    "confuse_with": [
+      "Khô vằn",
+      "Sâu đục thân"
+    ],
+    "how_to_separate": "Đục thân có lỗ đục và phân sâu trong thân. Thối thân không có sâu, mô trong thâm đen và có hạch nấm nhỏ. Khô vằn nằm ngoài bẹ, không mục ruột lóng.",
+    "harm": "Cây gãy đổ, hạt lép khi bệnh vào giai đoạn đòng – chín.",
+    "do_now": [
+      "Tháo nước, để ruộng thoáng.",
+      "Vụ sau cày vùi rơm, không để gốc bệnh.",
+      "Hỏi cán bộ BVTV trước khi phun vì bệnh nằm trong thân, thuốc lá ít hiệu quả khi đã đổ."
+    ],
+    "avoid": [
+      "Tưới ngập sâu liên tục.",
+      "Chẩn đoán đục thân nếu không thấy sâu hoặc lỗ đục."
+    ],
+    "source": "IRRI Rice Doctor — Stem rot",
+    "image": "images/thoi_than.png",
+    "image_kind": "diagram",
+    "credit": "Thân gốc hoặc lóng thân bị thâm đen, mềm nhũn rồi mục rỗng, mùi khó chịu; cây dễ ngã đổ, khô chết từng bụi hoặc lép cả bông."
+  },
+  {
+    "id": "HOA_CUC",
+    "name": "Bệnh hoa cúc (than giả)",
+    "name_en": "False smut",
+    "agent": "Ustilaginoidea virens",
+    "group": "Nấm",
+    "parts": [
+      "Hạt"
+    ],
+    "stages": [
+      "Trỗ",
+      "Chín"
+    ],
+    "required": [
+      {
+        "code": "hat_hoa_cuc",
+        "weight": 0.58,
+        "label": "Một số hạt thành cục tròn vàng hoặc xanh lục, bề mặt bột"
+      }
+    ],
+    "support": [
+      {
+        "code": "stage_tro",
+        "weight": 0.12,
+        "label": "Sau trỗ"
+      },
+      {
+        "code": "stage_chin",
+        "weight": 0.12,
+        "label": "Chín"
+      },
+      {
+        "code": "bo_phan_hat",
+        "weight": 0.08,
+        "label": "Biểu hiện trên hạt"
+      },
+      {
+        "code": "thua_dam",
+        "weight": 0.1,
+        "label": "Thừa đạm"
+      },
+      {
+        "code": "am_suong",
+        "weight": 0.1,
+        "label": "Mưa ẩm lúc trỗ"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "co_bong_thot",
+        "weight": -0.2,
+        "label": "Cổ bông thắt — đạo ôn cổ bông"
+      }
+    ],
+    "confuse_with": [
+      "Lem lép hạt"
+    ],
+    "how_to_separate": "Hoa cúc biến cả hạt thành cục nấm nhìn rõ. Lem lép chỉ làm vỏ hạt đổi màu, hạt không phình thành cục.",
+    "harm": "Giảm chất lượng, độc tố trên hạt bệnh, khó tiêu thụ.",
+    "do_now": [
+      "Thu gom hạt bệnh, không vứt xuống mương.",
+      "Vụ sau phun phòng lúc lúa trỗ thoát, hoạt chất có propiconazole hoặc azoxystrobin theo khuyến cáo.",
+      "Giảm đạm, tăng kali cuối vụ."
+    ],
+    "avoid": [
+      "Để hạt bệnh làm giống.",
+      "Phơi trộn hạt bệnh với lúa sạch."
+    ],
+    "source": "IRRI Rice Doctor — False smut",
+    "image": "images/hoa_cuc.png",
+    "image_kind": "diagram",
+    "credit": "Một số hạt trên bông phình to thành cục nấm tròn phủ bột màu vàng cam, sau chuyển xanh lục sẫm đến đen; thường xuất hiện giai đoạn trỗ – chín khi mưa ẩm, bón thừa đạm."
+  },
+  {
+    "id": "LEM_LEP",
+    "name": "Lem lép hạt",
+    "name_en": "Grain discoloration",
+    "agent": "Phức hợp nấm (Bipolaris, Curvularia, Alternaria, Fusarium) và đôi khi vi khuẩn",
+    "group": "Nấm",
+    "parts": [
+      "Hạt",
+      "Vỏ trấu"
+    ],
+    "stages": [
+      "Trỗ",
+      "Ngậm sữa",
+      "Chín"
+    ],
+    "required": [
+      {
+        "code": "hat_lem",
+        "weight": 0.44,
+        "label": "Vỏ hạt lem nâu, đen hoặc hạt lép"
+      }
+    ],
+    "required_any": [
+      [
+        {
+          "code": "stage_tro",
+          "weight": 0.16,
+          "label": "Giai đoạn trỗ – ngậm sữa"
+        },
+        {
+          "code": "stage_chin",
+          "weight": 0.16,
+          "label": "Giai đoạn chín"
+        }
+      ]
+    ],
+    "support": [
+      {
+        "code": "mua_bao",
+        "weight": 0.14,
+        "label": "Mưa bão lúc trỗ"
+      },
+      {
+        "code": "am_suong",
+        "weight": 0.1,
+        "label": "Ẩm cao"
+      },
+      {
+        "code": "bo_phan_hat",
+        "weight": 0.1,
+        "label": "Chỉ thấy trên hạt"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "hat_hoa_cuc",
+        "weight": -0.45,
+        "label": "Cục nấm hoa cúc"
+      },
+      {
+        "code": "co_bong_thot",
+        "weight": -0.3,
+        "label": "Cổ bông thắt — đạo ôn cổ bông"
+      },
+      {
+        "code": "bong_nghen",
+        "weight": -0.2,
+        "label": "Bông nghẹn — thối bẹ"
+      }
+    ],
+    "confuse_with": [
+      "Đạo ôn cổ bông",
+      "Bệnh hoa cúc (than giả)",
+      "Đốm nâu"
+    ],
+    "how_to_separate": "Lem lép không thắt cổ bông và không tạo cục nấm. Nếu cổ bông gãy, ưu tiên đạo ôn cổ bông.",
+    "harm": "Giảm tỷ lệ gạo nguyên, hạt giống yếu.",
+    "do_now": [
+      "Phun phòng trước trỗ 3–5 ngày và sau trỗ nếu trời mưa, dùng hexaconazole, difenoconazole + propiconazole hoặc azoxystrobin + difenoconazole.",
+      "Gặt kịp, phơi khô."
+    ],
+    "avoid": [
+      "Dùng lúa lem nặng làm giống mà không xử lý hạt."
+    ],
+    "source": "Khuyến nông Việt Nam về lem lép hạt; IRRI — grain discoloration",
+    "image": "images/lem_lep.png",
+    "image_kind": "diagram",
+    "credit": "Vỏ trấu xuất hiện các đốm hoặc mảng nâu, đen, xám do nấm và vi khuẩn tấn công giai đoạn trổ - chín; làm hạt lép, lửng hoặc gạo bị biến màu, giảm phẩm chất."
+  },
+  {
+    "id": "BAC_LA",
+    "name": "Bạc lá",
+    "name_en": "Bacterial leaf blight",
+    "agent": "Xanthomonas oryzae pv. oryzae",
+    "group": "Vi khuẩn",
+    "parts": [
+      "Phiến lá",
+      "Mép lá"
+    ],
+    "stages": [
+      "Đẻ nhánh",
+      "Làm đòng",
+      "Trỗ"
+    ],
+    "required": [
+      {
+        "code": "soc_gon_song",
+        "weight": 0.34,
+        "label": "Vết từ mép hoặc chóp lá, bìa gợn sóng"
+      },
+      {
+        "code": "trang_kho_mep",
+        "weight": 0.24,
+        "label": "Mép lá vàng rồi trắng khô"
+      }
+    ],
+    "support": [
+      {
+        "code": "gion_dich",
+        "weight": 0.18,
+        "label": "Sáng sớm có giọt dịch đục vàng ở mép vết"
+      },
+      {
+        "code": "mua_bao",
+        "weight": 0.12,
+        "label": "Sau mưa bão, gió mạnh"
+      },
+      {
+        "code": "thua_dam",
+        "weight": 0.1,
+        "label": "Thừa đạm"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.08,
+        "label": "Làm đòng"
+      },
+      {
+        "code": "stage_tro",
+        "weight": 0.06,
+        "label": "Trỗ"
+      },
+      {
+        "code": "bo_phan_la",
+        "weight": 0.06,
+        "label": "Trên lá"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "vet_thoi",
+        "weight": -0.4,
+        "label": "Vết thoi — đạo ôn"
+      },
+      {
+        "code": "soc_giua_gan",
+        "weight": -0.22,
+        "label": "Sọc nằm giữa gân — đốm sọc vi khuẩn"
+      },
+      {
+        "code": "stage_ma",
+        "weight": -0.15,
+        "label": "Mạ héo cả khóm — xét kresek"
+      }
+    ],
+    "confuse_with": [
+      "Đốm sọc vi khuẩn",
+      "Đạo ôn lá",
+      "Kresek"
+    ],
+    "how_to_separate": "Bạc lá chạy theo mép lá, có dịch vi khuẩn. Đốm sọc là những sọc trong giữa các gân, không thành mảng trắng mép lá. Đạo ôn là vết thoi rời.",
+    "harm": "Lá trắng, bông lép. Giống nhiễm sau bão có thể nặng trên diện rộng.",
+    "do_now": [
+      "Ngưng đạm ngay.",
+      "Không đi lại lay lúa khi lá ướt.",
+      "Phun hoạt chất vi khuẩn được phép, ví dụ bronopol hoặc oxolinic acid + streptomycin sulfate, theo nhãn và hướng dẫn BVTV.",
+      "Vụ sau dùng giống ít nhiễm."
+    ],
+    "avoid": [
+      "Phun thuốc nấm đơn thuần như tricyclazole.",
+      "Bón ure sau mưa bão."
+    ],
+    "source": "IRRI Rice Doctor — Bacterial blight",
+    "image": "images/bac_la.png",
+    "image_kind": "diagram",
+    "credit": "Vết bệnh bắt đầu từ chóp hoặc mép lá, màu xanh tái rồi chuyển vàng rơm, khô bạc dọc theo gân lá; sáng sớm ẩm ướt có thể thấy giọt dịch vi khuẩn nhỏ màu vàng đục."
+  },
+  {
+    "id": "KRESEK",
+    "name": "Bạc lá giai đoạn mạ (kresek)",
+    "name_en": "Kresek",
+    "agent": "Xanthomonas oryzae pv. oryzae",
+    "group": "Vi khuẩn",
+    "parts": [
+      "Mạ",
+      "Cả khóm"
+    ],
+    "stages": [
+      "Mạ",
+      "Mới cấy"
+    ],
+    "required": [
+      {
+        "code": "stage_ma",
+        "weight": 0.22,
+        "label": "Đang ở giai đoạn mạ"
+      },
+      {
+        "code": "ma_heo",
+        "weight": 0.34,
+        "label": "Mạ héo xanh rồi khô cả cây"
+      },
+      {
+        "code": "la_cuon",
+        "weight": 0.22,
+        "label": "Lá cuốn, chuyển vàng rơm"
+      }
+    ],
+    "support": [
+      {
+        "code": "gion_dich",
+        "weight": 0.12,
+        "label": "Có dịch vi khuẩn"
+      },
+      {
+        "code": "mua_bao",
+        "weight": 0.08,
+        "label": "Mưa to, ngập"
+      },
+      {
+        "code": "thua_dam",
+        "weight": 0.06,
+        "label": "Mạ thừa đạm"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "thay_sau_trong_than",
+        "weight": -0.3,
+        "label": "Có sâu hoặc phân sâu trong thân — nghiêng sâu đục thân"
+      },
+      {
+        "code": "la_xoan",
+        "weight": -0.35,
+        "label": "Lá xoắn — virus"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": -0.25,
+        "label": "Vết thoi — đạo ôn mạ"
+      }
+    ],
+    "confuse_with": [
+      "Đục thân lúc mạ",
+      "Đạo ôn lá",
+      "Ngộ độc hữu cơ"
+    ],
+    "how_to_separate": "Kresek làm mạ héo nhưng bóp gốc không có sâu. Đục thân có sâu hoặc phân trong thân. Ngộ độc hữu cơ có rễ đen và thường đỏ lá già, không có dịch vi khuẩn.",
+    "harm": "Chết khóm, phải cấy dặm hoặc sạ lại.",
+    "do_now": [
+      "Nhổ bỏ khóm bệnh, không vứt xuống nước.",
+      "Giảm nước, ngưng đạm.",
+      "Hỏi cán bộ BVTV về thuốc vi khuẩn cho mạ. Không cấy mạ bệnh đi nơi khác."
+    ],
+    "avoid": [
+      "Cấy dặm bằng mạ cùng luống bệnh."
+    ],
+    "source": "IRRI Rice Doctor — Bacterial blight (kresek phase)",
+    "image": "images/kresek.png",
+    "image_kind": "diagram",
+    "credit": "Thể cấp tính trên mạ hoặc lúa non mới cấy; lá héo xanh, cụp lại rồi khô chết nhanh cả chồi hoặc cả khóm trong thời gian ngắn."
+  },
+  {
+    "id": "DOM_SOC_VK",
+    "name": "Đốm sọc vi khuẩn",
+    "name_en": "Bacterial leaf streak",
+    "agent": "Xanthomonas oryzae pv. oryzicola",
+    "group": "Vi khuẩn",
+    "parts": [
+      "Phiến lá"
+    ],
+    "stages": [
+      "Đẻ nhánh",
+      "Làm đòng"
+    ],
+    "required": [
+      {
+        "code": "soc_giua_gan",
+        "weight": 0.4,
+        "label": "Sọc trong mờ nằm giữa các gân lá"
+      },
+      {
+        "code": "trong_mo",
+        "weight": 0.22,
+        "label": "Vết mới trong, thấm nước, sau thành nâu"
+      }
+    ],
+    "support": [
+      {
+        "code": "gion_dich",
+        "weight": 0.12,
+        "label": "Giọt dịch nhỏ trên sọc"
+      },
+      {
+        "code": "mua_bao",
+        "weight": 0.1,
+        "label": "Mưa, ẩm"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.08,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.08,
+        "label": "Làm đòng"
+      },
+      {
+        "code": "bo_phan_la",
+        "weight": 0.06,
+        "label": "Trên lá"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "soc_gon_song",
+        "weight": -0.35,
+        "label": "Mảng trắng mép lá gợn sóng — bạc lá"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": -0.35,
+        "label": "Vết thoi — đạo ôn"
+      }
+    ],
+    "confuse_with": [
+      "Bạc lá"
+    ],
+    "how_to_separate": "Đốm sọc bám theo gân, nhiều sọc hẹp. Bạc lá là vệt rộng từ mép lá vào, bờ không thẳng mà gợn sóng.",
+    "harm": "Giảm quang hợp, thường nhẹ hơn bạc lá nhưng dễ lan sau mưa.",
+    "do_now": [
+      "Ngưng đạm, hạn chế làm xây xát lá.",
+      "Phun thuốc vi khuẩn được phép nếu sọc lan nhanh.",
+      "Không lấy hạt từ ruộng bệnh nặng làm giống nếu chưa xử lý."
+    ],
+    "avoid": [
+      "Xử lý như đạo ôn bằng chỉ tricyclazole."
+    ],
+    "source": "IRRI Rice Doctor — Bacterial leaf streak",
+    "image": "images/dom_soc_vk.png",
+    "image_kind": "diagram",
+    "credit": "Vết bệnh là những sọc hẹp chạy dọc giữa các gân lá, lúc đầu xanh đậm thấm nước, sau chuyển vàng cam đến xám nâu; trên bề mặt vết sọc thường có nhiều hạt dịch vi khuẩn li ti."
+  },
+  {
+    "id": "VANG_LUN",
+    "name": "Vàng lùn",
+    "name_en": "Rice grassy stunt",
+    "agent": "Rice grassy stunt virus (RGSV)",
+    "group": "Virus",
+    "parts": [
+      "Cả cây"
+    ],
+    "stages": [
+      "Đẻ nhánh",
+      "Làm đòng"
+    ],
+    "required": [
+      {
+        "code": "lun",
+        "weight": 0.28,
+        "label": "Cây lùn hơn hẳn"
+      },
+      {
+        "code": "la_vang_tu_chop",
+        "weight": 0.3,
+        "label": "Lá vàng từ chóp xuống, có thể vàng cam"
+      }
+    ],
+    "support": [
+      {
+        "code": "ray_nau",
+        "weight": 0.14,
+        "label": "Có rầy nâu"
+      },
+      {
+        "code": "la_xoe",
+        "weight": 0.1,
+        "label": "Lá xòe ngang"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.08,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "bo_phan_ca_cay",
+        "weight": 0.06,
+        "label": "Cả cây bất thường"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "la_xoan",
+        "weight": -0.4,
+        "label": "Lá xoắn, mép răng cưa — lùn xoắn lá"
+      },
+      {
+        "code": "nhieu_choi",
+        "weight": -0.15,
+        "label": "Quá nhiều chồi nhỏ — lúa cỏ"
+      },
+      {
+        "code": "vang_deu",
+        "weight": -0.2,
+        "label": "Vàng đều không lùn — thiếu dinh dưỡng"
+      },
+      {
+        "code": "re_den",
+        "weight": -0.25,
+        "label": "Rễ đen — ngộ độc hữu cơ"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": -0.3,
+        "label": "Có vết bệnh định hình"
+      }
+    ],
+    "confuse_with": [
+      "Lùn xoắn lá",
+      "Lúa cỏ",
+      "Thiếu dinh dưỡng",
+      "Ngộ độc hữu cơ"
+    ],
+    "how_to_separate": "Vàng lùn: lùn + vàng từ chóp, lá không xoắn tít. Lùn xoắn lá: lá xanh đậm, xoắn, mép rách. Thiếu đạm: vàng nhưng chiều cao gần bình thường và không thành ổ sau rầy.",
+    "harm": "Không trỗ hoặc trỗ kém. Bệnh không trị được bằng thuốc, chỉ nhổ bỏ và trừ rầy.",
+    "do_now": [
+      "Nhổ vùi cây bệnh khi còn ít.",
+      "Trừ rầy nâu nếu mật độ tới ngưỡng, dùng hoạt chất được phép tại địa phương.",
+      "Không gieo sạ trúng đợt rầy di trú vụ sau."
+    ],
+    "avoid": [
+      "Bón đạm hoặc phun phân bón lá để “xanh lại”.",
+      "Phun thuốc nấm."
+    ],
+    "source": "Tài liệu vàng lùn – lùn xoắn lá tại Đồng bằng sông Cửu Long; IRRI — grassy stunt",
+    "image": "images/vang_lun.png",
+    "image_kind": "diagram",
+    "credit": "Cây lúa thấp lùn, lá vàng cam hoặc vàng đều từ chóp lá vào trong, đẻ nhánh nhiều bất thường, ít trổ hoặc bông nghẹn; lây truyền chủ yếu qua rầy nâu."
+  },
+  {
+    "id": "LUN_XOAN",
+    "name": "Lùn xoắn lá",
+    "name_en": "Rice ragged stunt",
+    "agent": "Rice ragged stunt virus (RRSV)",
+    "group": "Virus",
+    "parts": [
+      "Lá",
+      "Cả cây"
+    ],
+    "stages": [
+      "Đẻ nhánh",
+      "Làm đòng"
+    ],
+    "required": [
+      {
+        "code": "lun",
+        "weight": 0.26,
+        "label": "Cây lùn, đốt ngắn"
+      },
+      {
+        "code": "la_xoan",
+        "weight": 0.3,
+        "label": "Lá non xoắn, dựng"
+      }
+    ],
+    "support": [
+      {
+        "code": "mep_rang_cua",
+        "weight": 0.16,
+        "label": "Mép lá rách, gợn sóng"
+      },
+      {
+        "code": "la_xanh_dam",
+        "weight": 0.12,
+        "label": "Lá xanh đậm, dày, gân phồng"
+      },
+      {
+        "code": "ray_nau",
+        "weight": 0.12,
+        "label": "Có rầy nâu"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.06,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "bong_nghen",
+        "weight": 0.06,
+        "label": "Nghẹn đòng"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "la_vang_tu_chop",
+        "weight": -0.28,
+        "label": "Vàng từ chóp mà không xoắn — vàng lùn hoặc thiếu phân"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": -0.3,
+        "label": "Vết thoi"
+      },
+      {
+        "code": "vang_deu",
+        "weight": -0.2,
+        "label": "Vàng đều"
+      }
+    ],
+    "confuse_with": [
+      "Vàng lùn",
+      "Lúa cỏ"
+    ],
+    "how_to_separate": "Lùn xoắn lá xanh đậm và xoắn. Vàng lùn thì vàng cam và không có mép răng cưa. Lúa cỏ có rất nhiều chồi nhỏ, lá hẹp.",
+    "harm": "Lùn, nghẹn đòng, hạt lép. Không có thuốc trị virus.",
+    "do_now": [
+      "Nhổ bỏ ổ bệnh sớm.",
+      "Theo dõi và trừ rầy nâu đúng ngưỡng.",
+      "Vụ sau né rầy, dùng giống xác nhận."
+    ],
+    "avoid": [
+      "Phun thuốc nấm hoặc bón đạm cứu cây virus."
+    ],
+    "source": "IRRI — ragged stunt; tài liệu RRSV ở Việt Nam từ 1977",
+    "image": "images/lun_xoan.png",
+    "image_kind": "diagram",
+    "credit": "Cây lùn rõ, lá xanh đậm hơn bình thường, bản lá ngắn, cứng, đầu lá bị xoắn hoặc uốn cong hình móc câu, mép lá hơi nhăn/rách; thường đi kèm rầy nâu mang mầm bệnh."
+  },
+  {
+    "id": "LUA_CO",
+    "name": "Lúa cỏ (dạng nặng của vàng lùn)",
+    "name_en": "Grassy stunt, severe grassy type",
+    "agent": "Rice grassy stunt virus (RGSV)",
+    "group": "Virus",
+    "parts": [
+      "Cả cây"
+    ],
+    "stages": [
+      "Đẻ nhánh"
+    ],
+    "required": [
+      {
+        "code": "lun",
+        "weight": 0.24,
+        "label": "Cây rất lùn"
+      },
+      {
+        "code": "nhieu_choi",
+        "weight": 0.36,
+        "label": "Nhiều chồi nhỏ, lá hẹp, dạng bụi cỏ"
+      }
+    ],
+    "support": [
+      {
+        "code": "la_vang_tu_chop",
+        "weight": 0.12,
+        "label": "Lá vàng nhạt"
+      },
+      {
+        "code": "ray_nau",
+        "weight": 0.12,
+        "label": "Rầy nâu"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.08,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "bo_phan_ca_cay",
+        "weight": 0.06,
+        "label": "Cả bụi"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "la_xoan",
+        "weight": -0.3,
+        "label": "Xoắn lá điển hình — lùn xoắn lá"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": -0.3,
+        "label": "Có vết bệnh trên lá"
+      }
+    ],
+    "confuse_with": [
+      "Vàng lùn",
+      "Lùn xoắn lá"
+    ],
+    "how_to_separate": "Lúa cỏ đẻ nhánh vô hạn, lá ngắn hẹp. Vàng lùn ít chồi hơn và vàng rõ từ chóp. Lùn xoắn lá có lá dày, xoắn, xanh đậm.",
+    "harm": "Không cho bông. Nguồn virus cho rầy lan sang lúa lành.",
+    "do_now": [
+      "Nhổ bỏ toàn bộ bụi, vùi kỹ.",
+      "Trừ rầy trên diện tích liền kề.",
+      "Không giữ những bụi này đến cuối vụ."
+    ],
+    "avoid": [
+      "Bón phân kích chồi."
+    ],
+    "source": "Mô tả bệnh lúa cỏ do RGSV trong tài liệu BVTV Đồng bằng sông Cửu Long",
+    "image": "images/lua_co.png",
+    "image_kind": "diagram",
+    "credit": "Cây lúa lùn nặng, đẻ rất nhiều chồi nhỏ li ti, lá hẹp ngắn và xanh nhạt/vàng nhạt khiến cả bụi mọc xòe như bụi cỏ, gần như không trỗ bông; do rầy nâu truyền virus RGSV."
+  },
+  {
+    "id": "NGH_HUU_CO",
+    "name": "Ngộ độc hữu cơ",
+    "name_en": "Organic toxicity",
+    "agent": "Khí độc từ rơm rạ phân hủy yếm khí (không phải vi sinh vật ký sinh)",
+    "group": "Phi sinh học",
+    "parts": [
+      "Rễ",
+      "Lá già"
+    ],
+    "stages": [
+      "Mạ",
+      "Hồi xanh",
+      "Đẻ nhánh sớm"
+    ],
+    "required": [
+      {
+        "code": "rom_chua_phan",
+        "weight": 0.3,
+        "label": "Vùi rơm chưa kịp phân hủy"
+      }
+    ],
+    "required_any": [
+      [
+        {
+          "code": "re_den",
+          "weight": 0.38,
+          "label": "Rễ đen, ít rễ trắng"
+        },
+        {
+          "code": "re_thoi_hoi",
+          "weight": 0.42,
+          "label": "Rễ thối nhũn, bùn có mùi hôi trứng thối (H2S)"
+        }
+      ]
+    ],
+    "support": [
+      {
+        "code": "bo_phan_re",
+        "weight": 0.1,
+        "label": "Bất thường rõ ở bộ rễ"
+      },
+      {
+        "code": "la_do_tim",
+        "weight": 0.14,
+        "label": "Lá già đỏ tím hoặc vàng đỏ"
+      },
+      {
+        "code": "stage_ma",
+        "weight": 0.1,
+        "label": "Mới sạ hoặc mới cấy"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.08,
+        "label": "Đẻ nhánh sớm"
+      },
+      {
+        "code": "ung",
+        "weight": 0.1,
+        "label": "Ngập nước liên tục"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "vet_thoi",
+        "weight": -0.35,
+        "label": "Có vết bệnh hình thoi"
+      },
+      {
+        "code": "gion_dich",
+        "weight": -0.3,
+        "label": "Có dịch vi khuẩn"
+      },
+      {
+        "code": "la_xoan",
+        "weight": -0.3,
+        "label": "Lá xoắn"
+      },
+      {
+        "code": "ray_nau",
+        "weight": -0.1,
+        "label": "Ổ rầy kèm lùn — xét virus"
+      }
+    ],
+    "confuse_with": [
+      "Ngộ độc phèn",
+      "Kresek",
+      "Thiếu dinh dưỡng"
+    ],
+    "how_to_separate": "Ngộ độc hữu cơ gắn với rơm chưa phân hủy và rễ đen. Ngộ độc phèn gắn đất phèn, lá đỏ từ chóp dù không có nhiều rơm. Kresek có héo cả cây non và có thể có dịch vi khuẩn.",
+    "harm": "Lúa đứng, không đẻ nhánh. Xử lý đúng thì phục hồi, không cần thuốc bệnh.",
+    "do_now": [
+      "Rút nước, để ruộng nứt chân chim vài ngày cho ra rễ mới.",
+      "Bón lót vôi nếu đất chua, sau đó cho nước vào từ từ.",
+      "Không phun thuốc bệnh khi chưa có vết bệnh."
+    ],
+    "avoid": [
+      "Giữ ngập sâu.",
+      "Bón thêm đạm khi rễ còn đen."
+    ],
+    "source": "Khuyến nông về ngộ độc hữu cơ trên lúa sạ",
+    "image": "images/ngh_huu_co.png",
+    "image_kind": "diagram",
+    "credit": "Rễ lúa chuyển màu đen hoặc nâu đen, thối rễ, ít rễ trắng, cây còi cọc, lá vàng; thường xảy ra trên nền đất cày vùi nhiều rơm rạ, xác thực vật phân hủy kỵ khí chưa kỹ."
+  },
+  {
+    "id": "NGH_PHEN",
+    "name": "Ngộ độc phèn",
+    "name_en": "Acid-sulfate stress",
+    "agent": "Đất phèn (sắt, nhôm hòa tan), không phải vi sinh vật gây bệnh",
+    "group": "Phi sinh học",
+    "parts": [
+      "Lá",
+      "Rễ"
+    ],
+    "stages": [
+      "Mạ",
+      "Đẻ nhánh"
+    ],
+    "required": [
+      {
+        "code": "dat_phen",
+        "weight": 0.34,
+        "label": "Đất phèn hoặc lớp phèn mới xì"
+      },
+      {
+        "code": "la_do_tim",
+        "weight": 0.28,
+        "label": "Lá đỏ tím từ chóp và mép"
+      }
+    ],
+    "support": [
+      {
+        "code": "re_vang_phinh",
+        "weight": 0.22,
+        "label": "Rễ ngắn, vàng nâu hoặc phình chóp kiểu ngộ độc phèn"
+      },
+      {
+        "code": "bo_phan_re",
+        "weight": 0.1,
+        "label": "Bất thường ở bộ rễ"
+      },
+      {
+        "code": "re_den",
+        "weight": 0.12,
+        "label": "Rễ xấu, ít lông hút"
+      },
+      {
+        "code": "stage_ma",
+        "weight": 0.08,
+        "label": "Mạ"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.08,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "khong_co_vet",
+        "weight": 0.1,
+        "label": "Không có vết bệnh giới hạn rõ"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "vet_thoi",
+        "weight": -0.35,
+        "label": "Vết thoi"
+      },
+      {
+        "code": "rom_chua_phan",
+        "weight": -0.12,
+        "label": "Có rơm chưa phân hủy — hữu cơ là chính"
+      },
+      {
+        "code": "dat_man",
+        "weight": -0.2,
+        "label": "Nước mặn — ngộ độc mặn"
+      },
+      {
+        "code": "gion_dich",
+        "weight": -0.3,
+        "label": "Dịch vi khuẩn"
+      }
+    ],
+    "confuse_with": [
+      "Ngộ độc hữu cơ",
+      "Đốm nâu",
+      "Thiếu lân"
+    ],
+    "how_to_separate": "Phèn làm đỏ lá hàng loạt trên nền đất phèn, không thành vết thoi. Đốm nâu vẫn là đốm rời có viền. Hữu cơ thì rễ đen rõ và có rơm.",
+    "harm": "Lúa còi, đẻ kém. Không lây sang ruộng khác như bệnh.",
+    "do_now": [
+      "Rửa phèn bằng nước ngọt nếu có nguồn nước, rồi tháo đi.",
+      "Bón vôi theo độ chua đất.",
+      "Dùng giống chịu phèn ở vùng này."
+    ],
+    "avoid": [
+      "Phun thuốc nấm khi lá chỉ đỏ đều vì phèn."
+    ],
+    "source": "Khuyến nông vùng đất phèn Đồng bằng sông Cửu Long",
+    "image": "images/ngh_phen.png",
+    "image_kind": "diagram",
+    "credit": "Đầu lá cháy khô màu nâu đỏ hoặc vàng cam, rễ ngắn, đen, chóp rễ phình/mục; thường gặp đầu vụ hoặc đầu mùa mưa khi phèn hòa tan rửa trôi xuống tầng rễ."
+  },
+  {
+    "id": "NGH_MAN",
+    "name": "Ngộ độc mặn",
+    "name_en": "Salinity stress",
+    "agent": "Độ mặn trong đất hoặc nước, không phải vi sinh vật gây bệnh",
+    "group": "Phi sinh học",
+    "parts": [
+      "Chóp lá"
+    ],
+    "stages": [
+      "Mạ",
+      "Đẻ nhánh",
+      "Làm đòng"
+    ],
+    "required": [
+      {
+        "code": "dat_man",
+        "weight": 0.4,
+        "label": "Nước hoặc đất mặn, gần cửa sông hoặc bị triều"
+      },
+      {
+        "code": "chay_chop",
+        "weight": 0.3,
+        "label": "Chóp lá cháy trắng hoặc nâu, lá cũ trước"
+      }
+    ],
+    "support": [
+      {
+        "code": "stage_ma",
+        "weight": 0.06,
+        "label": "Mạ"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.06,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.06,
+        "label": "Làm đòng"
+      },
+      {
+        "code": "khong_co_vet",
+        "weight": 0.08,
+        "label": "Không có vết bệnh riêng lẻ"
+      },
+      {
+        "code": "bo_phan_re",
+        "weight": 0.06,
+        "label": "Rễ kém phát triển do nhiễm mặn"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "soc_gon_song",
+        "weight": -0.35,
+        "label": "Vết gợn sóng — bạc lá"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": -0.3,
+        "label": "Vết thoi"
+      },
+      {
+        "code": "dat_phen",
+        "weight": -0.12,
+        "label": "Phèn là yếu tố chính"
+      }
+    ],
+    "confuse_with": [
+      "Bạc lá",
+      "Ngộ độc phèn"
+    ],
+    "how_to_separate": "Mặn cháy từ chóp vào, đều trên ruộng nhiễm mặn, không có giọt dịch. Bạc lá có bờ vết gợn sóng và thường sau bão trên giống nhiễm.",
+    "harm": "Chết mạ hoặc lép nếu mặn vào lúc trỗ. Không dùng thuốc bệnh để chữa.",
+    "do_now": [
+      "Đóng cống, tranh thủ rửa bằng nước ngọt.",
+      "Không bón đạm khi lúa đang cháy mặn.",
+      "Vùng mặn ổn định nên dùng giống chịu mặn."
+    ],
+    "avoid": [
+      "Phun thuốc vi khuẩn chỉ vì chóp lá trắng."
+    ],
+    "source": "Khuyến nông vùng ven biển về mặn xâm nhập trên lúa",
+    "image": "images/ngh_man.png",
+    "image_kind": "diagram",
+    "credit": "Chóp lá và mép lá khô cháy, cây chậm phát triển, đẻ nhánh kém, đứng cây; xuất hiện ở vùng ven biển, xâm nhập mặn hoặc tưới nguồn nước nhiễm mặn."
+  },
+  {
+    "id": "THIEU_DINH_DUONG",
+    "name": "Thiếu dinh dưỡng (đạm, kali hoặc kẽm)",
+    "name_en": "Nutrient deficiency",
+    "agent": "Mất cân bằng dinh dưỡng, không phải vi sinh vật gây bệnh",
+    "group": "Phi sinh học",
+    "parts": [
+      "Lá"
+    ],
+    "stages": [
+      "Đẻ nhánh",
+      "Làm đòng"
+    ],
+    "required": [
+      {
+        "code": "vang_deu",
+        "weight": 0.3,
+        "label": "Lá vàng đều hoặc khô chóp kiểu thiếu phân, không có viền vết bệnh"
+      },
+      {
+        "code": "khong_co_vet",
+        "weight": 0.22,
+        "label": "Không thấy vết bệnh giới hạn rõ"
+      }
+    ],
+    "support": [
+      {
+        "code": "la_non_soc_trang",
+        "weight": 0.2,
+        "label": "Lá non trắng hoặc sọc trắng — nghi thiếu kẽm"
+      },
+      {
+        "code": "stage_de_nhanh",
+        "weight": 0.08,
+        "label": "Đẻ nhánh"
+      },
+      {
+        "code": "stage_lam_dong",
+        "weight": 0.06,
+        "label": "Làm đòng"
+      },
+      {
+        "code": "bo_phan_la",
+        "weight": 0.06,
+        "label": "Biểu hiện trên lá"
+      }
+    ],
+    "exclude": [
+      {
+        "code": "lun",
+        "weight": -0.28,
+        "label": "Lùn rõ — xét virus"
+      },
+      {
+        "code": "vet_thoi",
+        "weight": -0.4,
+        "label": "Có vết thoi"
+      },
+      {
+        "code": "soc_gon_song",
+        "weight": -0.35,
+        "label": "Có vết bạc lá"
+      },
+      {
+        "code": "vet_tron",
+        "weight": -0.3,
+        "label": "Có đốm nâu"
+      },
+      {
+        "code": "gion_dich",
+        "weight": -0.35,
+        "label": "Có dịch vi khuẩn"
+      },
+      {
+        "code": "re_den",
+        "weight": -0.2,
+        "label": "Rễ đen — ngộ độc"
+      },
+      {
+        "code": "la_xoan",
+        "weight": -0.35,
+        "label": "Lá xoắn"
+      }
+    ],
+    "confuse_with": [
+      "Vàng lùn",
+      "Đốm nâu",
+      "Ngộ độc phèn"
+    ],
+    "how_to_separate": "Thiếu phân không làm cây lùn từng ổ và không có vết bệnh. Thiếu kẽm thì lá non mất xanh giữa các gân. Vàng lùn luôn đi với lùn và thường có rầy.",
+    "harm": "Giảm đẻ nhánh và năng suất, nhưng sửa được bằng phân bón đúng loại.",
+    "do_now": [
+      "Thiếu đạm: lá già vàng trước, bón đạm vừa đủ khi rễ còn trắng.",
+      "Thiếu kali: chóp lá già khô, mép vàng, bón kali.",
+      "Thiếu kẽm: lá non trắng, phun kẽm theo khuyến cáo đất.",
+      "Nếu không chắc loại thiếu, mang mẫu đất hoặc lá nhờ trạm khuyến nông."
+    ],
+    "avoid": [
+      "Phun thuốc bệnh khi không có vết bệnh.",
+      "Bón thật nhiều đạm nếu lá đang có bệnh nấm hoặc vi khuẩn."
+    ],
+    "source": "IRRI Rice Doctor — nutrient disorders (nitrogen, potassium, zinc)",
+    "image": "images/thieu_dinh_duong.png",
+    "image_kind": "diagram",
+    "credit": "Thiếu đạm: Cây nhỏ, đẻ nhánh ít, lá già vàng nhạt đều trước rồi lan lên.\nThiếu kali: Chóp và mép lá già vàng rồi cháy khô, thân yếu dễ đổ ngã, hạt kém chắc.\nThiếu kẽm: Lá non có sọc trắng hoặc đốm nâu đỏ giữa gân, cây chậm lớn, hay gặp ở đất ngập lâu hoặc pH cao."
+  }
+]
