@@ -1,4 +1,4 @@
-"""Hệ chuyên gia lai chẩn đoán bệnh lúa (hỗ trợ song ngữ Việt – Anh).
+"""Hệ chuyên gia lai chẩn đoán bệnh lúa.
 
 Kiến trúc suy diễn tiến 4 tầng bằng Experta kết hợp:
 - Tầng 1 (salience 100..90): Quy tắc cứng kiểm tra mâu thuẫn sinh học & suy diễn bối cảnh.
@@ -22,13 +22,6 @@ from pathlib import Path
 from experta import AND, AS, Fact, KnowledgeEngine, L, MATCH, NOT, OR, Rule
 
 from fuzzy import evaluate_fuzzy, fuzzy_action_guidance
-from i18n import (
-    code_label,
-    group_label,
-    localize_disease,
-    localize_evidence_reason,
-    rule_friendly_title,
-)
 from questions import (
     CODE_LABELS,
     EARLY_STAGES,
@@ -156,78 +149,65 @@ def _disease_key(diseases: list[dict]) -> str:
     return json.dumps(diseases, sort_keys=True, ensure_ascii=False)
 
 
-# ===================================================================== ĐỊA PHƯƠNG HÓA THÔNG ĐIỆP ENGINE
+# ===================================================================== NHÃN THÂN THIỆN & THÔNG ĐIỆP ENGINE
+RULE_FRIENDLY_TITLES = {
+    "T1_HARD_CONFLICT_STAGE_PANICLE": "Kiểm tra phù hợp giai đoạn sinh trưởng",
+    "T1_HARD_CONFLICT_NO_PANICLE": "Điều chỉnh lựa chọn trùng lặp trên bông",
+    "T1_SUY_KHONG_CO_VET": "Xác nhận tình trạng mặt lá",
+    "T1_BOI_CANH_NAM": "Điều kiện thuận lợi cho bệnh nấm",
+    "T1_BOI_CANH_VI_KHUAN": "Điều kiện thuận lợi cho bệnh vi khuẩn",
+    "T1_BOI_CANH_VIRUS": "Ghi nhận môi giới truyền virus",
+    "T1_BOI_CANH_DAT_RE": "Ghi nhận bất lợi về đất, nước hoặc rễ",
+    "T4_HARD_VIRUS_NO_CHEMICAL": "Lưu ý an toàn với bệnh virus",
+    "T4_HARD_ABIOTIC_NO_PESTICIDE": "Lưu ý an toàn với rối loạn đất / nước / phân bón",
+    "T4_HARD_BACTERIA_NO_FUNGICIDE": "Lưu ý chọn đúng thuốc cho bệnh vi khuẩn",
+    "T4_HARD_BLAST_TO_NECK_ALERT": "Cảnh báo nguy cơ đạo ôn cổ bông",
+    "T4_HARD_STOP_NITROGEN": "Cảnh báo dinh dưỡng — Ngưng bón đạm",
+    "T4_HARD_BPH_VECTOR_URGENT": "Cảnh báo kiểm soát rầy nâu truyền bệnh",
+    "T4_HARD_CO_INFECTION": "Cảnh báo khả năng mắc đồng thời nhiều bệnh",
+    "T4_HARD_FUZZY_ACTION": "Khuyến nghị mức độ xử lý theo tình trạng ruộng",
+}
+
+
+def rule_friendly_title(rule_id: str) -> str:
+    return RULE_FRIENDLY_TITLES.get(rule_id, rule_id)
+
+
 _CONTEXT_TEXT = {
     "T1_SUY_KHONG_CO_VET": (
-        "Không ghi nhận vết bệnh giới hạn rõ trên lá/bẹ nên hệ thống xác nhận mặt lá không có vết bệnh riêng lẻ.",
-        "No distinct leaf or sheath lesions were selected, so the system confirmed the absence of discrete spots.",
+        "Không ghi nhận vết bệnh giới hạn rõ trên lá/bẹ nên hệ thống xác nhận mặt lá không có vết bệnh riêng lẻ."
     ),
-    "T1_BOI_CANH_NAM": (
-        "Điều kiện ẩm cao, sạ dày hoặc bón thừa đạm thuận lợi cho nấm bệnh phát sinh.",
-        "High humidity, dense planting, or excess nitrogen creates favorable conditions for fungal diseases.",
-    ),
-    "T1_BOI_CANH_VI_KHUAN": (
-        "Mưa bão làm xây xát lá, có giọt dịch đục vàng hoặc độ ẩm cao thuận lợi cho bệnh vi khuẩn.",
-        "Storms causing leaf wounds, bacterial ooze, or high humidity favor bacterial diseases.",
-    ),
-    "T1_BOI_CANH_VIRUS": (
-        "Ghi nhận sự hiện diện của rầy nâu — môi giới truyền các bệnh virus trên lúa.",
-        "Brown planthoppers detected — the insect vector that transmits rice viral diseases.",
-    ),
-    "T1_BOI_CANH_DAT_RE": (
-        "Có dấu hiệu bất lợi từ đất, nước hoặc bộ rễ nên hệ thống xét thêm nhóm rối loạn phi sinh học.",
-        "Soil, water, or root stress factors detected — evaluating abiotic disorders alongside diseases.",
-    ),
+    "T1_BOI_CANH_NAM": "Điều kiện ẩm cao, sạ dày hoặc bón thừa đạm thuận lợi cho nấm bệnh phát sinh.",
+    "T1_BOI_CANH_VI_KHUAN": "Mưa bão làm xây xát lá, có giọt dịch đục vàng hoặc độ ẩm cao thuận lợi cho bệnh vi khuẩn.",
+    "T1_BOI_CANH_VIRUS": "Ghi nhận sự hiện diện của rầy nâu — môi giới truyền các bệnh virus trên lúa.",
+    "T1_BOI_CANH_DAT_RE": "Có dấu hiệu bất lợi từ đất, nước hoặc bộ rễ nên hệ thống xét thêm nhóm rối loạn phi sinh học.",
 }
 
 _GROUP_REASON_TEXT = {
     "T2_NHOM_NAM_TRIEU_CHUNG": (
-        "Xuất hiện tổn thương đặc trưng của nấm (vết thoi, đốm tròn, vằn bẹ, thắt cổ bông, cục hoa cúc hoặc mục ruột thân)",
-        "Typical fungal symptoms observed (spindle/round lesions, sheath blotches, neck constriction, smut balls, or inner stem rot)",
+        "Xuất hiện tổn thương đặc trưng của nấm (vết thoi, đốm tròn, vằn bẹ, thắt cổ bông, cục hoa cúc hoặc mục ruột thân)"
     ),
-    "T2_NHOM_NAM_BOI_CANH": (
-        "Bối cảnh ẩm sương, sạ dày hoặc thừa đạm củng cố nhóm nấm",
-        "Humid weather, dense canopy, or excess nitrogen reinforces fungal suspicion",
-    ),
+    "T2_NHOM_NAM_BOI_CANH": "Bối cảnh ẩm sương, sạ dày hoặc thừa đạm củng cố nhóm nấm",
     "T2_NHOM_VK_TRIEU_CHUNG": (
-        "Có dấu hiệu đặc trưng vi khuẩn (vết gợn sóng mép lá, sọc trong giữa gân, giọt dịch đục hoặc mạ héo xanh)",
-        "Typical bacterial signs observed (wavy leaf margins, translucent interveinal streaks, bacterial ooze, or seedling wilt)",
+        "Có dấu hiệu đặc trưng vi khuẩn (vết gợn sóng mép lá, sọc trong giữa gân, giọt dịch đục hoặc mạ héo xanh)"
     ),
-    "T2_NHOM_VK_BOI_CANH": (
-        "Mưa bão, giọt dịch vi khuẩn hoặc ẩm cao củng cố nhóm vi khuẩn",
-        "Recent storms, bacterial ooze, or high humidity reinforces bacterial suspicion",
-    ),
+    "T2_NHOM_VK_BOI_CANH": "Mưa bão, giọt dịch vi khuẩn hoặc ẩm cao củng cố nhóm vi khuẩn",
     "T2_NHOM_VIRUS_TRIEU_CHUNG": (
-        "Cây lùn rõ kèm biến dạng lá xoắn, vàng cam từ chóp hoặc đẻ rất nhiều chồi nhỏ như bụi cỏ",
-        "Distinct stunting combined with twisted leaves, tip-down yellowing, or dense grass-like tillers",
+        "Cây lùn rõ kèm biến dạng lá xoắn, vàng cam từ chóp hoặc đẻ rất nhiều chồi nhỏ như bụi cỏ"
     ),
-    "T2_NHOM_VIRUS_RAY": (
-        "Có rầy nâu môi giới đi kèm triệu chứng lùn, biến dạng",
-        "Brown planthopper vector accompanies stunting and leaf deformity",
-    ),
+    "T2_NHOM_VIRUS_RAY": "Có rầy nâu môi giới đi kèm triệu chứng lùn, biến dạng",
     "T2_NHOM_PHI_SINH_HOC": (
-        "Tổn thương gắn với đất, nước, rễ hoặc đổi màu đều không có vết bệnh giới hạn rõ",
-        "Damage linked to soil/water/root stress or uniform discoloration without distinct lesions",
+        "Tổn thương gắn với đất, nước, rễ hoặc đổi màu đều không có vết bệnh giới hạn rõ"
     ),
 }
 
 
-def _format_conflict(rule: str, code: str, lang: str) -> str:
-    lbl = code_label(code, CODE_LABELS.get(code, code), lang)
+def _format_conflict(rule: str, code: str) -> str:
+    lbl = CODE_LABELS.get(code, code)
     if rule == "T1_HARD_CONFLICT_STAGE_PANICLE":
-        if lang == "en":
-            return (
-                f"Seedling or tillering rice has not headed yet — the system automatically excluded "
-                f"the panicle/grain symptom '{lbl}' to avoid an impossible diagnosis."
-            )
         return (
             f"Lúa ở giai đoạn mạ hoặc đẻ nhánh chưa trỗ bông — hệ thống đã tự động loại bỏ "
             f"dấu hiệu trên bông/hạt '{lbl}' để tránh chẩn đoán sai lệch."
-        )
-    if lang == "en":
-        return (
-            "You selected both 'Panicles and grains appear normal' and a specific panicle/grain symptom — "
-            "the system prioritized the specific symptom observed."
         )
     return (
         "Bạn vừa chọn 'Bông và hạt chưa thấy khác thường' vừa chọn dấu hiệu cụ thể trên bông/hạt — "
@@ -235,83 +215,47 @@ def _format_conflict(rule: str, code: str, lang: str) -> str:
     )
 
 
-def _format_hard_rec(rule: str, payload: dict, lang: str) -> str:
+def _format_hard_rec(rule: str, payload: dict) -> str:
     if rule == "T4_HARD_VIRUS_NO_CHEMICAL":
-        if lang == "en":
-            return (
-                "Do NOT spray fungicides or bactericides and avoid extra nitrogen — viral diseases have no chemical cure; "
-                "focus on uprooting infected clumps and controlling brown planthoppers."
-            )
         return (
             "Tuyệt đối không phun thuốc trừ nấm hay vi khuẩn và không bón đạm kích xanh — "
             "bệnh virus không chữa được bằng thuốc, chỉ nhổ vùi bụi bệnh và quản lý rầy nâu."
         )
     if rule == "T4_HARD_ABIOTIC_NO_PESTICIDE":
-        if lang == "en":
-            return (
-                "Do NOT spray disease pesticides when the root cause is soil, water, or nutrition — "
-                "correct water drainage, lime, or fertilizer balance instead."
-            )
         return (
             "Không phun thuốc trừ bệnh khi nguyên nhân do đất, nước hoặc thiếu dinh dưỡng — "
             "cần tập trung rút nước, rửa phèn/mặn, bón vôi hoặc bổ sung đúng chất thiếu."
         )
     if rule == "T4_HARD_BACTERIA_NO_FUNGICIDE":
-        if lang == "en":
-            return (
-                "Avoid fungal-only sprays (such as tricyclazole) — use an approved bactericide if needed "
-                "and avoid walking through wet foliage."
-            )
         return (
             "Không dùng thuốc đặc trị nấm đơn thuần (như tricyclazole) — cần dùng hoạt chất chuyên trừ "
             "vi khuẩn được phép và tránh đi lại lay lá khi ruộng đang ướt."
         )
     if rule == "T4_HARD_BLAST_TO_NECK_ALERT":
-        if lang == "en":
-            return (
-                "Leaf blast during booting or heading carries a high risk of spreading into Neck blast, "
-                "which causes white empty panicles — plan preventive sprays before and right after heading."
-            )
         return (
             "Đạo ôn lá xuất hiện lúc làm đòng hoặc trỗ rất dễ chuyển thành đạo ôn cổ bông gây trắng bông — "
             "cần chủ động phun phòng đón đòng và ngay sau trỗ."
         )
     if rule == "T4_HARD_STOP_NITROGEN":
-        if lang == "en":
-            return (
-                "Excess nitrogen accelerates this disease — stop applying urea and nitrogen-rich foliar sprays immediately."
-            )
         return (
             "Ruộng đang bón thừa đạm — cần ngưng ngay phân đạm (ure) và phân bón lá giàu đạm để chặn vết bệnh lan nhanh."
         )
     if rule == "T4_HARD_BPH_VECTOR_URGENT":
-        if lang == "en":
-            return (
-                "Brown planthoppers are present alongside a viral disease — control planthoppers promptly "
-                "at local thresholds together with uprooting infected hills to stop field-wide spread."
-            )
         return (
             "Phát hiện rầy nâu đi kèm bệnh virus — cần dập rầy theo ngưỡng khuyến cáo địa phương "
             "kết hợp nhổ vùi cây bệnh để chặn dịch lan sang ruộng lân cận."
         )
     if rule == "T4_HARD_CO_INFECTION":
         summary = payload.get("summary", "")
-        if lang == "en":
-            return (
-                f"Symptoms match multiple distinct cause groups at once ({summary}). "
-                "Prioritize the more urgent threat first or ask a plant protection officer before mixing treatments."
-            )
         return (
             f"Ruộng có đủ dấu hiệu đặc trưng của nhiều nhóm nguyên nhân cùng lúc ({summary}). "
             "Nên ưu tiên xử lý tác nhân nguy hiểm hơn trước hoặc hỏi cán bộ bảo vệ thực vật trước khi phối trộn thuốc."
         )
     if rule == "T4_HARD_FUZZY_ACTION":
         guide = fuzzy_action_guidance(
-            payload["group"], payload["sev"], payload["out"], lang=lang
+            payload["group"], payload["sev"], payload["out"]
         )
         sev_lbl = payload["sev_lbl"]
-        if lang == "en":
-            return f"Field severity ({sev_lbl}): {guide['urgency']} — {guide['summary']}"
         return f"Mức độ trên ruộng ({sev_lbl}): {guide['urgency']} — {guide['summary']}"
     return ""
 
@@ -522,7 +466,7 @@ def build_engine_class(diseases: list[dict]):
                             "delta": float(fact["cf"]),
                             "kind": fact["kind"],
                             "code": fact.get("code", ""),
-                            "reason_vi": fact["reason"],
+                            "reason": fact["reason"],
                         }
                     )
 
@@ -574,7 +518,7 @@ def build_engine_class(diseases: list[dict]):
                             "delta": round(eff_delta, 3),
                             "cf_before": round(before, 3),
                             "cf_after": round(cf, 3),
-                            "reason_vi": ev["reason_vi"],
+                            "reason": ev["reason"],
                             "softened": softened,
                         }
                     )
@@ -658,11 +602,8 @@ def build_engine_class(diseases: list[dict]):
                 )
             )
 
-        # ----------------------------------------------------- XUẤT BÁO CÁO SONG NGỮ
-        def xuat_bao_cao(self, fuzzy_report: dict, lang: str = "vi"):
-            lang = "en" if lang == "en" else "vi"
-            loc_by_id = {did: localize_disease(info, lang) for did, info in by_id.items()}
-
+        # ----------------------------------------------------- XUẤT BÁO CÁO
+        def xuat_bao_cao(self, fuzzy_report: dict):
             conflicts = []
             contexts = []
             group_evidences = {}
@@ -675,41 +616,39 @@ def build_engine_class(diseases: list[dict]):
                     conflicts.append(
                         {
                             "rule": r_id,
-                            "title": rule_friendly_title(r_id, lang),
+                            "title": rule_friendly_title(r_id),
                             "code": fact["code"],
-                            "message": _format_conflict(r_id, fact["code"], lang),
+                            "message": _format_conflict(r_id, fact["code"]),
                         }
                     )
                 elif isinstance(fact, BoiCanh):
                     r_id = fact["rule"]
-                    vi_msg, en_msg = _CONTEXT_TEXT.get(r_id, ("", ""))
                     contexts.append(
                         {
                             "rule": r_id,
-                            "title": rule_friendly_title(r_id, lang),
+                            "title": rule_friendly_title(r_id),
                             "tag": fact["tag"],
-                            "reason": en_msg if lang == "en" else vi_msg,
+                            "reason": _CONTEXT_TEXT.get(r_id, ""),
                         }
                     )
                 elif isinstance(fact, NghiNhom):
                     r_id = fact["rule"]
-                    vi_r, en_r = _GROUP_REASON_TEXT.get(r_id, ("", ""))
                     group_evidences.setdefault(fact["group"], []).append(
                         {
                             "rule": r_id,
                             "cf": float(fact["cf"]),
-                            "reason": en_r if lang == "en" else vi_r,
+                            "reason": _GROUP_REASON_TEXT.get(r_id, ""),
                         }
                     )
                 elif isinstance(fact, DongNhiem):
                     dids = fact["diseases"].split(",")
-                    co_infection = " + ".join(loc_by_id[d]["name"] for d in dids if d in loc_by_id)
+                    co_infection = " + ".join(by_id[d]["name"] for d in dids if d in by_id)
                 elif isinstance(fact, KhuyenNghiCung):
                     r_id = fact["rule"]
                     payload = {}
                     if r_id == "T4_HARD_CO_INFECTION":
                         dids = fact.get("extra", "").split(",")
-                        payload["summary"] = " + ".join(loc_by_id[d]["name"] for d in dids if d in loc_by_id)
+                        payload["summary"] = " + ".join(by_id[d]["name"] for d in dids if d in by_id)
                     elif r_id == "T4_HARD_FUZZY_ACTION":
                         payload = {
                             "group": fact["group"],
@@ -720,10 +659,10 @@ def build_engine_class(diseases: list[dict]):
                     hard_recs.append(
                         {
                             "rule": r_id,
-                            "title": rule_friendly_title(r_id, lang),
+                            "title": rule_friendly_title(r_id),
                             "level": fact["level"],
                             "disease": fact["disease"],
-                            "message": _format_hard_rec(r_id, payload, lang),
+                            "message": _format_hard_rec(r_id, payload),
                         }
                     )
 
@@ -734,8 +673,7 @@ def build_engine_class(diseases: list[dict]):
                     cf_g = combine_cf(cf_g, e["cf"])
                 group_hypotheses.append(
                     {
-                        "group_raw": grp,
-                        "group": group_label(grp, lang),
+                        "group": grp,
                         "cf": round(cf_g, 2),
                         "reasons": [e["reason"] for e in evs],
                         "rules": [e["rule"] for e in evs],
@@ -750,44 +688,23 @@ def build_engine_class(diseases: list[dict]):
             for did, detail in cf_details.items():
                 if detail["cf"] < SHOW_THRESHOLD:
                     continue
-                raw_info = by_id[did]
-                info = loc_by_id[did]
+                info = by_id[did]
                 disease_alerts = [r for r in hard_recs if r["disease"] in (did, "ALL")]
 
-                # Mô tả điều kiện bắt buộc theo ngôn ngữ
-                req_parts = [
-                    code_label(e["code"], e["label"], lang) for e in raw_info.get("required", ())
-                ]
-                or_word = " OR " if lang == "en" else " hoặc "
-                and_word = " AND " if lang == "en" else " và "
-                for grp in raw_info.get("required_any", ()):
-                    req_parts.append(
-                        or_word.join(code_label(e["code"], e["label"], lang) for e in grp)
-                    )
-                cand_prefix = (
-                    "Matched required signs: " if lang == "en" else "Thỏa điều kiện bắt buộc: "
-                )
+                req_parts = [e["label"] for e in info.get("required", ())]
+                for grp in info.get("required_any", ()):
+                    req_parts.append(" hoặc ".join(e["label"] for e in grp))
                 cand_rule = {
                     "rule": detail["candidate_rule"]["rule"],
-                    "reason": cand_prefix + and_word.join(req_parts),
+                    "reason": "Thỏa điều kiện bắt buộc: " + " và ".join(req_parts),
                 }
 
-                loc_steps = []
+                steps_out = []
                 for st in detail["steps"]:
-                    if st["kind"] == "fuzzy":
-                        reason = st["reason_vi"]
-                    else:
-                        reason = localize_evidence_reason(
-                            st["code"], st["reason_vi"], st["rule"], lang
-                        )
+                    reason = st["reason"]
                     if st["softened"]:
-                        suffix = (
-                            " (reduced due to possible co-infection)"
-                            if lang == "en"
-                            else " (giảm mức trừ do khả năng đồng nhiễm)"
-                        )
-                        reason = reason + suffix
-                    loc_steps.append(
+                        reason = reason + " (giảm mức trừ do khả năng đồng nhiễm)"
+                    steps_out.append(
                         {
                             "rule": st["rule"],
                             "disease": did,
@@ -803,10 +720,9 @@ def build_engine_class(diseases: list[dict]):
                     {
                         "id": did,
                         "name": info["name"],
-                        "name_en": raw_info["name_en"],
+                        "name_en": info["name_en"],
                         "agent": info["agent"],
                         "group": info["group"],
-                        "group_raw": raw_info["group"],
                         "score": round(detail["cf"], 2),
                         "cf": round(detail["cf"], 2),
                         "parts": info["parts"],
@@ -821,12 +737,11 @@ def build_engine_class(diseases: list[dict]):
                         "credit": info.get("credit", ""),
                         "image_kind": info.get("image_kind", ""),
                         "candidate_rule": cand_rule,
-                        "cf_steps": loc_steps,
+                        "cf_steps": steps_out,
                         "fuzzy_guidance": fuzzy_action_guidance(
-                            raw_info["group"],
+                            info["group"],
                             fuzzy_report["severity_term"],
                             fuzzy_report["outbreak_term"],
-                            lang=lang,
                         ),
                         "hard_alerts": disease_alerts,
                     }
@@ -851,13 +766,8 @@ def build_engine_class(diseases: list[dict]):
                     )
             if not all_fired_relevant:
                 for did, detail in cf_details.items():
-                    dname = loc_by_id[did]["name"]
+                    dname = by_id[did]["name"]
                     for step in detail["steps"]:
-                        reason = (
-                            step["reason_vi"]
-                            if step["kind"] == "fuzzy"
-                            else localize_evidence_reason(step["code"], step["reason_vi"], step["rule"], lang)
-                        )
                         all_fired_relevant.append(
                             {
                                 "rule": step["rule"],
@@ -866,17 +776,16 @@ def build_engine_class(diseases: list[dict]):
                                 "delta": step["delta"],
                                 "kind": step["kind"],
                                 "cf_after": step["cf_after"],
-                                "reason": reason,
+                                "reason": step["reason"],
                             }
                         )
 
             effective_codes = {
                 fact["code"] for fact in self.facts.values() if isinstance(fact, Co)
             }
-            why_not = _build_why_not(ranked, cf_details, effective_codes, diseases, top_ids, lang)
+            why_not = _build_why_not(ranked, cf_details, effective_codes, diseases, top_ids)
 
             return {
-                "lang": lang,
                 "results": ranked,
                 "fired": all_fired_relevant,
                 "enough": bool(ranked),
@@ -1104,7 +1013,6 @@ def _build_why_not(
     effective_codes: set[str],
     diseases: list[dict],
     top_ids: set[str],
-    lang: str = "vi",
 ) -> list[dict]:
     explanations = []
     seen_ids = set(top_ids)
@@ -1126,54 +1034,36 @@ def _build_why_not(
 
     for d in targets[:4]:
         did = d["id"]
-        loc = localize_disease(d, lang)
         if did in cf_details:
             det = cf_details[did]
-            neg_reasons = [
-                localize_evidence_reason(s["code"], s["reason_vi"], s["rule"], lang)
-                for s in det["steps"]
-                if s["delta"] < 0
-            ]
+            neg_reasons = [s["reason"] for s in det["steps"] if s["delta"] < 0]
             pct = int(round(max(0.0, det["cf"]) * 100))
             thresh_pct = int(round(SHOW_THRESHOLD * 100))
-            if lang == "en":
-                reason = (
-                    f"Met required conditions, but confidence only reached {pct}% "
-                    f"(below the {thresh_pct}% threshold or lower than top results)."
-                )
-                if neg_reasons:
-                    reason += " Lowered by: " + "; ".join(neg_reasons[:2]) + "."
-            else:
-                reason = (
-                    f"Đã thỏa điều kiện bắt buộc nhưng độ tin cậy chỉ đạt {pct}% "
-                    f"(dưới ngưỡng {thresh_pct}% hoặc thấp hơn kết luận chính)."
-                )
-                if neg_reasons:
-                    reason += " Bị giảm độ tin cậy do: " + "; ".join(neg_reasons[:2]) + "."
+            reason = (
+                f"Đã thỏa điều kiện bắt buộc nhưng độ tin cậy chỉ đạt {pct}% "
+                f"(dưới ngưỡng {thresh_pct}% hoặc thấp hơn kết luận chính)."
+            )
+            if neg_reasons:
+                reason += " Bị giảm độ tin cậy do: " + "; ".join(neg_reasons[:2]) + "."
         else:
             missing = []
             for entry in d.get("required", ()):
                 if entry["code"] not in effective_codes:
-                    missing.append(code_label(entry["code"], CODE_LABELS.get(entry["code"], entry["label"]), lang))
-            or_word = " or " if lang == "en" else " hoặc "
+                    missing.append(CODE_LABELS.get(entry["code"], entry["label"]))
             for group in d.get("required_any", ()):
                 if not any(entry["code"] in effective_codes for entry in group):
-                    opts = or_word.join(
-                        code_label(entry["code"], CODE_LABELS.get(entry["code"], entry["label"]), lang)
-                        for entry in group
+                    opts = " hoặc ".join(
+                        CODE_LABELS.get(entry["code"], entry["label"]) for entry in group
                     )
                     missing.append(f"({opts})")
-            if lang == "en":
-                reason = "Did not meet required signs — missing: " + "; ".join(missing) + "."
-            else:
-                reason = "Chưa đủ dấu hiệu bắt buộc — còn thiếu: " + "; ".join(missing) + "."
+            reason = "Chưa đủ dấu hiệu bắt buộc — còn thiếu: " + "; ".join(missing) + "."
 
         explanations.append(
             {
                 "id": did,
-                "name": loc["name"],
+                "name": d["name"],
                 "reason": reason,
-                "how_to_separate": loc.get("how_to_separate", ""),
+                "how_to_separate": d.get("how_to_separate", ""),
             }
         )
 
@@ -1186,11 +1076,9 @@ def suggest_discriminating_questions(
     diseases=None,
     fuzzy_inputs=None,
     max_questions: int = 4,
-    lang: str = "vi",
 ) -> dict:
-    lang = "en" if lang == "en" else "vi"
     diseases = diseases or load_diseases()
-    report = chan_doan(codes, diseases=diseases, fuzzy_inputs=fuzzy_inputs, lang=lang)
+    report = chan_doan(codes, diseases=diseases, fuzzy_inputs=fuzzy_inputs)
     selected = set(report["effective_codes"])
     is_early_stage = bool(selected & EARLY_STAGES)
 
@@ -1209,17 +1097,17 @@ def suggest_discriminating_questions(
         and (results[0]["cf"] - results[1]["cf"]) < 0.14
         and not report["co_infection"]
     ):
-        d1_raw = next(d for d in diseases if d["id"] == results[0]["id"])
-        d2_raw = next(d for d in diseases if d["id"] == results[1]["id"])
-        d1_name = localize_disease(d1_raw, lang)["name"]
-        d2_name = localize_disease(d2_raw, lang)["name"]
+        d1 = next(d for d in diseases if d["id"] == results[0]["id"])
+        d2 = next(d for d in diseases if d["id"] == results[1]["id"])
+        d1_name = d1["name"]
+        d2_name = d2["name"]
 
-        w1 = {e["code"]: e["weight"] for b in ("required", "support", "exclude") for e in d1_raw.get(b, ())}
-        w2 = {e["code"]: e["weight"] for b in ("required", "support", "exclude") for e in d2_raw.get(b, ())}
-        for grp in d1_raw.get("required_any", ()):
+        w1 = {e["code"]: e["weight"] for b in ("required", "support", "exclude") for e in d1.get(b, ())}
+        w2 = {e["code"]: e["weight"] for b in ("required", "support", "exclude") for e in d2.get(b, ())}
+        for grp in d1.get("required_any", ()):
             for e in grp:
                 w1[e["code"]] = e["weight"]
-        for grp in d2_raw.get("required_any", ()):
+        for grp in d2.get("required_any", ()):
             for e in grp:
                 w2[e["code"]] = e["weight"]
 
@@ -1231,14 +1119,8 @@ def suggest_discriminating_questions(
             diff = abs(v1 - v2)
             if diff >= 0.12:
                 favor = d1_name if v1 > v2 else d2_name
-                why = (
-                    f"If present, this strongly points toward {favor} (helping separate {d1_name} from {d2_name})."
-                    if lang == "en"
-                    else f"Nếu có dấu hiệu này sẽ nghiêng rõ về {favor} (giúp tách bạch {d1_name} và {d2_name})."
-                )
-                scored.append(
-                    (diff, {"code": code, "label": code_label(code, CODE_LABELS[code], lang), "why": why})
-                )
+                why = f"Nếu có dấu hiệu này sẽ nghiêng rõ về {favor} (giúp tách bạch {d1_name} và {d2_name})."
+                scored.append((diff, {"code": code, "label": CODE_LABELS[code], "why": why}))
         scored.sort(key=lambda item: item[0], reverse=True)
         questions = [item[1] for item in scored[:max_questions]]
         if questions:
@@ -1246,16 +1128,9 @@ def suggest_discriminating_questions(
             return {
                 "needed": True,
                 "mode": "tie_break",
-                "title": (
-                    f"Distinguish between {d1_name} and {d2_name}"
-                    if lang == "en"
-                    else f"Phân biệt {d1_name} và {d2_name}"
-                ),
+                "title": f"Phân biệt {d1_name} và {d2_name}",
                 "reason": (
-                    f"Two candidates have very close confidence ({d1_name} {p1}% vs {d2_name} {p2}%). "
-                    "Check whether any of these distinguishing signs appear in the field:"
-                    if lang == "en"
-                    else f"Hai bệnh đang có độ tin cậy rất gần nhau ({d1_name} {p1}% và {d2_name} {p2}%). "
+                    f"Hai bệnh đang có độ tin cậy rất gần nhau ({d1_name} {p1}% và {d2_name} {p2}%). "
                     "Hãy kiểm tra thêm các dấu hiệu phân biệt dưới đây ngoài ruộng:"
                 ),
                 "questions": questions,
@@ -1298,19 +1173,13 @@ def suggest_discriminating_questions(
         questions = []
         seen_codes = set()
         for _ms, _ml, d, mlist in near:
-            dname = localize_disease(d, lang)["name"]
+            dname = d["name"]
             for e in mlist:
                 if e["code"] in seen_codes:
                     continue
                 seen_codes.add(e["code"])
-                why = (
-                    f"Key required sign still needed to confirm or rule out {dname}."
-                    if lang == "en"
-                    else f"Đây là dấu hiệu bắt buộc còn thiếu để xác nhận hoặc loại trừ {dname}."
-                )
-                questions.append(
-                    {"code": e["code"], "label": code_label(e["code"], CODE_LABELS[e["code"]], lang), "why": why}
-                )
+                why = f"Đây là dấu hiệu bắt buộc còn thiếu để xác nhận hoặc loại trừ {dname}."
+                questions.append({"code": e["code"], "label": CODE_LABELS[e["code"]], "why": why})
                 if len(questions) >= max_questions:
                     break
             if len(questions) >= max_questions:
@@ -1320,16 +1189,9 @@ def suggest_discriminating_questions(
             return {
                 "needed": True,
                 "mode": "missing_required",
-                "title": (
-                    "Check a few key missing signs"
-                    if lang == "en"
-                    else "Kiểm tra thêm vài dấu hiệu then chốt"
-                ),
+                "title": "Kiểm tra thêm vài dấu hiệu then chốt",
                 "reason": (
-                    "Current selections are not yet enough for a confident diagnosis. "
-                    "Please check whether any of these key signs are present:"
-                    if lang == "en"
-                    else "Thông tin vừa chọn chưa đủ điều kiện bắt buộc để chốt kết luận. "
+                    "Thông tin vừa chọn chưa đủ điều kiện bắt buộc để chốt kết luận. "
                     "Bạn hãy kiểm tra xem ruộng có dấu hiệu nào dưới đây không:"
                 ),
                 "questions": questions,
@@ -1339,9 +1201,8 @@ def suggest_discriminating_questions(
 
 
 # ===================================================================== ĐIỂM VÀO CHÍNH
-def chan_doan(codes, diseases=None, fuzzy_inputs=None, lang: str = "vi"):
-    """Chạy Hệ chuyên gia lai 4 tầng + MYCIN CF + Logic mờ Mamdani (hỗ trợ VI/EN)."""
-    lang = "en" if lang == "en" else "vi"
+def chan_doan(codes, diseases=None, fuzzy_inputs=None):
+    """Chạy Hệ chuyên gia lai 4 tầng + MYCIN CF + Logic mờ Mamdani."""
     diseases = diseases or load_diseases()
     engine_cls = _get_engine_class(diseases)
     engine = engine_cls()
@@ -1356,7 +1217,7 @@ def chan_doan(codes, diseases=None, fuzzy_inputs=None, lang: str = "vi"):
             seen.append(code)
     engine.selected = seen
 
-    fuzzy_report = evaluate_fuzzy(fuzzy_inputs=fuzzy_inputs, codes=seen, lang=lang)
+    fuzzy_report = evaluate_fuzzy(fuzzy_inputs=fuzzy_inputs, codes=seen)
     for cf_fact in fuzzy_report["context_facts"]:
         engine.declare(
             FuzzyFact(
@@ -1378,4 +1239,4 @@ def chan_doan(codes, diseases=None, fuzzy_inputs=None, lang: str = "vi"):
     )
 
     engine.run()
-    return engine.xuat_bao_cao(fuzzy_report, lang=lang)
+    return engine.xuat_bao_cao(fuzzy_report)

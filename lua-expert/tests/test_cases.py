@@ -8,13 +8,13 @@ sys.path.insert(0, str(ROOT))
 
 import draw_options
 from engine import (
+    RULE_FRIENDLY_TITLES,
     chan_doan,
     combine_cf,
     load_diseases,
     suggest_discriminating_questions,
 )
 from fuzzy import evaluate_fuzzy
-from i18n import CODE_LABELS_EN, DISEASE_EN, FUZZY_RULES_EN, RULE_FRIENDLY_TITLES, STEP_TEXT_EN
 from questions import CODE_LABELS, EXAMPLES, STEPS
 
 EXPECT = {
@@ -244,30 +244,18 @@ def test_knowledge_base_integrity():
         ), f"Thieu anh lua chon: {code}"
 
 
-def test_bilingual_coverage_and_friendly_labels():
+def test_friendly_rule_titles():
     diseases = load_diseases()
-    # 100% bao phủ bản dịch tiếng Anh cho 18 bệnh, 59 triệu chứng, 6 bước
-    assert set(DISEASE_EN) == {d["id"] for d in diseases}
-    assert set(CODE_LABELS_EN) == set(CODE_LABELS)
-    assert set(STEP_TEXT_EN) == {s["id"] for s in STEPS}
-    assert len(FUZZY_RULES_EN) == 22
+    # Mọi quy tắc cứng đều có tên tiếng Việt thân thiện (không rò rỉ mã kỹ thuật có dấu _)
+    for r_id, title in RULE_FRIENDLY_TITLES.items():
+        assert title and "_" not in title, (r_id, title)
 
-    # Kiểm tra chẩn đoán song ngữ cho ra cùng ID bệnh nhưng tên & giải thích theo đúng ngôn ngữ
     codes = EXAMPLES[0]["codes"]
     fz = EXAMPLES[0]["fuzzy"]
-    r_vi = chan_doan(codes, diseases, fuzzy_inputs=fz, lang="vi")
-    r_en = chan_doan(codes, diseases, fuzzy_inputs=fz, lang="en")
-    assert r_vi["results"][0]["id"] == r_en["results"][0]["id"] == "DAO_ON_LA"
-    assert r_vi["results"][0]["name"] == "Đạo ôn lá"
-    assert r_en["results"][0]["name"] == "Leaf Blast"
-    assert r_en["results"][0]["group"] == "Fungal"
-    assert r_en["fuzzy"]["severity_label"] in ("Mild", "Moderate", "Severe", "Critical")
-
-    # Mọi quy tắc cứng đều có tên thân thiện ở cả 2 ngôn ngữ (không có dấu _)
-    for lang in ("vi", "en"):
-        for r_id, title in RULE_FRIENDLY_TITLES[lang].items():
-            assert title and "_" not in title, (lang, r_id, title)
-    for rec in r_vi["hard_recommendations"] + r_en["hard_recommendations"]:
+    report = chan_doan(codes, diseases, fuzzy_inputs=fz)
+    assert report["results"][0]["id"] == "DAO_ON_LA"
+    assert report["results"][0]["name"] == "Đạo ôn lá"
+    for rec in report["hard_recommendations"]:
         assert rec["title"] and "_" not in rec["title"], rec
 
 
@@ -290,7 +278,7 @@ if __name__ == "__main__":
         test_explainability_and_why_not,
         test_discriminating_questions,
         test_knowledge_base_integrity,
-        test_bilingual_coverage_and_friendly_labels,
+        test_friendly_rule_titles,
     ]
     for fn in tests:
         fn()

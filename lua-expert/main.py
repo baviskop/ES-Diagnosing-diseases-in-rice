@@ -1,8 +1,7 @@
-"""Giao diện desktop song ngữ (Tiếng Việt / Tiếng Anh): Hệ chuyên gia chẩn đoán bệnh lúa.
+"""Giao diện desktop tiếng Việt: Hệ chuyên gia chẩn đoán bệnh lúa.
 
 Tính năng:
-- Chuyển đổi trực tiếp Tiếng Việt / English trên thanh tiêu đề mà không mất dữ liệu đang nhập.
-- Hiển thị hoàn toàn thân thiện với người dùng (ẩn các mã quy tắc kỹ thuật; có tùy chọn bật khi cần xem kỹ thuật).
+- Hiển thị thân thiện với người dùng (ẩn các mã quy tắc kỹ thuật; có tùy chọn bật khi cần xem kỹ thuật).
 - Bộ hỏi đáp linh hoạt, thanh trượt đánh giá mức độ trên ruộng (Logic mờ Mamdani),
   bước xác minh phân biệt và giải thích 3 chiều rõ ràng.
 """
@@ -27,21 +26,123 @@ from engine import (
     suggest_discriminating_questions,
 )
 from fuzzy import (
+    FUZZY_SPECS,
     describe_fuzzy_value,
     evaluate_fuzzy,
-    get_fuzzy_specs,
     infer_default_fuzzy,
-)
-from i18n import (
-    evidence_kind_label,
-    localize_disease,
-    localize_example_name,
-    localize_step,
-    t,
 )
 from questions import EARLY_STAGES, EXAMPLES, STEPS
 
 ROOT = Path(__file__).resolve().parent
+
+UI = {
+    "window_title": "Hệ chuyên gia chẩn đoán bệnh lúa",
+    "header_title": "Chẩn đoán bệnh cây lúa",
+    "header_subtitle": "Hỗ trợ nhận diện 18 bệnh & rối loạn trên lúa · Suy luận luật kết hợp đánh giá mức độ trên ruộng",
+    "intro_desc": (
+        "Chọn các dấu hiệu quan sát được trên lá, thân, rễ, bông và ước lượng tình trạng ruộng. "
+        "Hệ thống sẽ suy luận theo 4 bước, tính độ tin cậy (từ {threshold}% trở lên), đánh giá mức độ "
+        "nghiêm trọng và giải thích rõ ràng lý do chẩn đoán."
+    ),
+    "intro_features_title": "Điểm nổi bật của hệ thống:",
+    "intro_features": (
+        "• Suy luận nhiều bước: Kiểm tra tính hợp lý theo giai đoạn → Khoanh vùng nhóm nguyên nhân → Chẩn đoán bệnh → Lưu ý an toàn.",
+        "• Đánh giá mức độ trên ruộng: Ước lượng tỷ lệ hại, tốc độ lây lan, độ ẩm và rầy nâu để gợi ý mức độ cần xử lý.",
+        "• Hỏi đáp linh hoạt: Tự bỏ qua phần bông hạt khi lúa còn nhỏ và hỏi xác minh thêm khi có hai bệnh gần giống nhau.",
+        "• Giải thích dễ hiểu: Giải thích lý do đặt câu hỏi, trình bày từng dấu hiệu dẫn tới kết luận và lý do loại trừ bệnh dễ nhầm.",
+    ),
+    "intro_kb_prefix": "Cơ sở tri thức hiện có {count} kết luận: {names}.",
+    "intro_examples_title": "Thử nhanh với ca minh họa",
+    "btn_gallery": "Xem thư viện ảnh bệnh",
+    "btn_start": "Bắt đầu chẩn đoán",
+    "btn_back": "Quay lại",
+    "btn_home": "Trang chính",
+    "btn_next": "Tiếp tục",
+    "btn_diagnose": "Xem chẩn đoán",
+    "btn_skip_to_result": "Bỏ qua, xem kết quả ngay",
+    "btn_confirm_diagnose": "Chốt chẩn đoán",
+    "btn_edit_fuzzy": "Quay lại chỉnh tình trạng ruộng",
+    "btn_new_case": "Chẩn đoán ca mới",
+    "gallery_title": "Thư viện hình ảnh nhận dạng bệnh lúa",
+    "gallery_meta": "Bộ phận: {parts}  ·  Giai đoạn: {stages}",
+    "step_header": "Bước {cur}/{total}  ·  {title}",
+    "btn_why": "? Vì sao hỏi bước này",
+    "why_prefix": "Lý do hỏi: ",
+    "how_single": "Bấm vào ảnh để chọn một ô.",
+    "how_multi": "Bấm vào ảnh để chọn, bấm lần nữa để bỏ chọn. Có thể chọn nhiều ô.",
+    "early_stage_note": " (Lúa giai đoạn sớm: hệ thống sẽ tự bỏ qua bước Bông và hạt.)",
+    "status_warn_single": "Hãy chọn một ô trước khi tiếp tục.",
+    "status_selected_single": "Đã chọn: {label}",
+    "status_selected_multi": "Đã chọn {count}/{total} dấu hiệu",
+    "status_skip_multi": "Chưa chọn ô nào, bạn có thể bỏ qua bước này",
+    "fuzzy_step_title": "Đánh giá tình trạng thực tế trên ruộng",
+    "fuzzy_step_desc": (
+        "Kéo các thanh trượt theo ước lượng trên ruộng. Hệ thống dùng suy luận mờ để đánh giá "
+        "mức độ nghiêm trọng, nguy cơ lây lan và hỗ trợ khuyến nghị xử lý phù hợp."
+    ),
+    "fuzzy_preview": "Ước lượng hiện tại:  Mức độ nghiêm trọng {sev:.1f}/100 ({sev_lbl})  ·  Nguy cơ bùng phát {out:.1f}/100 ({out_lbl})",
+    "fuzzy_membership_prefix": "Đánh giá mức độ: ",
+    "verify_header": "Xác minh thêm  ·  {title}",
+    "verify_why_prefix": "Lý do cần kiểm tra: ",
+    "safety_section_title": "Lưu ý an toàn quan trọng",
+    "no_result_title": "Chưa đủ căn cứ để kết luận.",
+    "no_result_desc": (
+        "Chưa có bệnh nào thỏa điều kiện bắt buộc và đạt độ tin cậy từ {threshold}% trở lên. "
+        "Bạn có thể xem mục 'Vì sao không phải bệnh khác?' bên dưới để biết dấu hiệu còn thiếu, "
+        "hoặc mang mẫu lúa hỏi cán bộ bảo vệ thực vật."
+    ),
+    "result_title": "Kết quả chẩn đoán",
+    "result_co_infection": "  ·  Có thể mắc đồng thời: {summary}",
+    "confidence_label": "Độ tin cậy {pct}%",
+    "group_agent": "Nhóm: {group}  ·  Nguyên nhân: {agent}",
+    "parts_stages": "Bộ phận hại: {parts}  ·  Giai đoạn thường gặp: {stages}",
+    "desc_label": "Nhận dạng: ",
+    "harm_label": "Tác hại: ",
+    "fuzzy_guide_prefix": "Hướng xử lý theo tình trạng ruộng: ",
+    "do_now_title": "Việc nên làm",
+    "avoid_prefix": "Không nên: ",
+    "separate_prefix": "Cách phân biệt với {confuse}: ",
+    "source_prefix": "Nguồn tham khảo: ",
+    "fuzzy_card_title_custom": "Đánh giá mức độ trên ruộng (theo thanh trượt đã nhập)",
+    "fuzzy_card_title_default": "Đánh giá mức độ trên ruộng (ước lượng mặc định từ bối cảnh)",
+    "fuzzy_metric_severity": "Mức độ nghiêm trọng",
+    "fuzzy_metric_outbreak": "Nguy cơ bùng phát dịch",
+    "fuzzy_inputs_line": "Thông số ruộng: Tỷ lệ hại {ty_le_hai:.0f}%  ·  Tốc độ lan {toc_do_lan:.1f}/10  ·  Độ ẩm {am_do:.0f}%  ·  Rầy nâu {mat_do_ray:.0f} con/khóm",
+    "explain_section_title": "Giải thích cách hệ thống chẩn đoán",
+    "tab_how": "Cách suy luận (4 bước)",
+    "tab_whynot": "Vì sao không phải bệnh khác?",
+    "tab_fuzzy": "Chi tiết đánh giá mức độ ruộng",
+    "toggle_tech_ids": "Hiện mã quy tắc kỹ thuật",
+    "layer1_title": "Bước 1 — Kiểm tra mâu thuẫn & Bối cảnh ruộng",
+    "layer1_empty": "• Không phát sinh mâu thuẫn hay yếu tố bối cảnh phụ đặc biệt.",
+    "layer2_title": "Bước 2 — Khoanh vùng nhóm nguyên nhân",
+    "layer2_empty": "• Chưa đủ dấu hiệu đặc trưng để khoanh vùng nhóm nguyên nhân.",
+    "layer2_item": "• Nhóm {group} (mức phù hợp {pct}%): {reasons}",
+    "layer3_title": "Bước 3 — Chi tiết các dấu hiệu dẫn tới kết luận",
+    "layer3_empty": "• Chưa có bệnh nào đạt ngưỡng độ tin cậy từ {threshold}% trở lên.",
+    "layer3_cand": "▸ {name} (Độ tin cậy cuối: {pct}%) — {reason}",
+    "layer3_step": "   • {kind} ({sign}{delta_pct}%): {reason}  [Độ tin cậy: {before}% → {after}%]",
+    "layer4_title": "Bước 4 — Các lưu ý an toàn đã áp dụng",
+    "whynot_empty": "Không có bệnh dễ nhầm nào cần đối chiếu thêm ở ca này.",
+    "whynot_q": "Vì sao không kết luận {name}?",
+    "whynot_reason": "• Lý do: ",
+    "whynot_sep": "• Cách phân biệt ngoài ruộng: ",
+    "fuzzy_detail_1": "1. Đánh giá từng yếu tố trên ruộng",
+    "fuzzy_detail_2": "2. Các nhận định về mức độ nghiêm trọng",
+    "fuzzy_detail_3": "3. Các nhận định về nguy cơ bùng phát",
+    "fuzzy_detail_4": "4. Tác động từ tình trạng ruộng vào kết quả chẩn đoán",
+    "fuzzy_strength": "Mức ảnh hưởng {pct}%",
+    "conflict_tag": "Đã tự động điều chỉnh",
+}
+
+EVIDENCE_KIND_LABELS = {
+    "req": "Dấu hiệu bắt buộc",
+    "req_any": "Dấu hiệu bắt buộc",
+    "sup": "Dấu hiệu ủng hộ",
+    "fuzzy": "Từ tình trạng ruộng",
+    "exc": "Dấu hiệu loại trừ",
+    "tach": "Phân biệt cặp dễ nhầm",
+}
 
 BG = "#f4f7f2"
 INK = "#1c2b22"
@@ -67,10 +168,10 @@ TILE_BORDER = 3
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.lang = "vi"
         self.show_tech_ids = tk.BooleanVar(value=False)
         self.current_view = ("intro",)
 
+        self.title(self.tr("window_title"))
         self.geometry("1040x760")
         self.minsize(840, 620)
         self.configure(bg=BG)
@@ -100,52 +201,11 @@ class App(tk.Tk):
         self.bind_all("<Button-4>", self._wheel)
         self.bind_all("<Button-5>", self._wheel)
         self._build()
-        self._refresh_header()
         self.show_intro()
 
     def tr(self, key, **kwargs):
-        return t(self.lang, key, **kwargs)
-
-    # ------------------------------------------------------------ chuyển ngôn ngữ tức thì
-    def set_language(self, lang: str):
-        if lang == self.lang:
-            return
-        self.lang = "en" if lang == "en" else "vi"
-        self._refresh_header()
-        view = self.current_view
-        if view[0] == "intro":
-            self.show_intro()
-        elif view[0] == "gallery":
-            self.show_gallery()
-        elif view[0] == "step":
-            self.show_step()
-        elif view[0] == "fuzzy":
-            self.show_fuzzy_step()
-        elif view[0] == "discriminating":
-            dq = suggest_discriminating_questions(
-                self._collect_form_codes(),
-                diseases=self.diseases,
-                fuzzy_inputs=self.fuzzy_values,
-                lang=self.lang,
-            )
-            if dq["needed"]:
-                self.show_discriminating_step(dq)
-            else:
-                self.finish(self._collect_form_codes(), fuzzy_inputs=self.fuzzy_values)
-        elif view[0] == "finish":
-            self.finish(view[1], fuzzy_inputs=view[2])
-
-    def _refresh_header(self):
-        self.title(self.tr("window_title"))
-        self.hdr_title.configure(text=self.tr("header_title"))
-        self.hdr_sub.configure(text=self.tr("header_subtitle"))
-        for code, btn in self.lang_buttons.items():
-            active = code == self.lang
-            btn.configure(
-                bg="#ffffff" if active else "#19663a",
-                fg=ACCENT if active else "#e4f5ea",
-                font=("Segoe UI", 9, "bold" if active else "normal"),
-            )
+        text = UI[key]
+        return text.format(**kwargs) if kwargs else text
 
     # ------------------------------------------------------------ tiện ích ảnh & bố cục
     def load_photo(self, relative, width=260, height=165):
@@ -183,7 +243,7 @@ class App(tk.Tk):
         left.pack(side="left", fill="x", expand=True)
         self.hdr_title = tk.Label(
             left,
-            text="",
+            text=self.tr("header_title"),
             bg=ACCENT,
             fg="white",
             font=("Segoe UI", 18, "bold"),
@@ -191,32 +251,12 @@ class App(tk.Tk):
         self.hdr_title.pack(anchor="w")
         self.hdr_sub = tk.Label(
             left,
-            text="",
+            text=self.tr("header_subtitle"),
             bg=ACCENT,
             fg="#e4f5ea",
             font=("Segoe UI", 10),
         )
         self.hdr_sub.pack(anchor="w", pady=(2, 0))
-
-        # Thanh chuyển ngôn ngữ VI / EN gọn đẹp ở góc phải
-        lang_box = tk.Frame(hdr_row, bg="#155732", padx=2, pady=2)
-        lang_box.pack(side="right", anchor="n", pady=(4, 0))
-        self.lang_buttons = {}
-        for code, label in (("vi", "Tiếng Việt"), ("en", "English")):
-            btn = tk.Button(
-                lang_box,
-                text=label,
-                bd=0,
-                relief="flat",
-                padx=10,
-                pady=4,
-                cursor="hand2",
-                activebackground="#e3f3e8",
-                activeforeground=ACCENT_DARK,
-                command=lambda c=code: self.set_language(c),
-            )
-            btn.pack(side="left", padx=1)
-            self.lang_buttons[code] = btn
 
         self.body = tk.Frame(self, bg=BG)
         self.body.pack(fill="both", expand=True, padx=16, pady=12)
@@ -294,7 +334,7 @@ class App(tk.Tk):
             ).pack(anchor="w", padx=14, pady=1)
         tk.Frame(feat, bg=CARD, height=6).pack()
 
-        names = ", ".join(localize_disease(item, self.lang)["name"] for item in self.diseases)
+        names = ", ".join(item["name"] for item in self.diseases)
         tk.Label(
             inner,
             text=self.tr("intro_kb_prefix", count=len(self.diseases), names=names),
@@ -317,7 +357,7 @@ class App(tk.Tk):
         for idx, example in enumerate(EXAMPLES):
             btn = ttk.Button(
                 ex_wrap,
-                text=localize_example_name(example["name"], self.lang),
+                text=example["name"],
                 command=lambda ex=example: self._run_example(ex),
             )
             btn.grid(row=idx // 3, column=idx % 3, sticky="ew", padx=4, pady=4)
@@ -344,8 +384,7 @@ class App(tk.Tk):
         tk.Label(inner, text=self.tr("gallery_title"), bg=BG, fg=INK, font=("Segoe UI", 14, "bold")).pack(
             anchor="w", pady=(0, 8)
         )
-        for raw_item in self.diseases:
-            item = localize_disease(raw_item, self.lang)
+        for item in self.diseases:
             card = tk.Frame(inner, bg=CARD, highlightbackground=EDGE, highlightthickness=1)
             card.pack(fill="x", pady=5)
             photo = self.load_photo(item.get("image"), 260, 165)
@@ -402,7 +441,7 @@ class App(tk.Tk):
         for step in STEPS:
             if is_early and step["id"] == "flower":
                 continue
-            active.append(localize_step(step, self.lang))
+            active.append(step)
         return active
 
     def _collect_form_codes(self):
@@ -755,7 +794,7 @@ class App(tk.Tk):
         preview_lbl.pack(anchor="w", padx=12, pady=8)
 
         def refresh_preview():
-            rep = evaluate_fuzzy(self.fuzzy_values, lang=self.lang)
+            rep = evaluate_fuzzy(self.fuzzy_values)
             preview_lbl.configure(
                 text=self.tr(
                     "fuzzy_preview",
@@ -766,7 +805,7 @@ class App(tk.Tk):
                 )
             )
 
-        for spec in get_fuzzy_specs(self.lang):
+        for spec in FUZZY_SPECS:
             key = spec["key"]
             card = tk.Frame(inner, bg=CARD, highlightbackground=EDGE, highlightthickness=1)
             card.pack(fill="x", pady=5)
@@ -801,7 +840,7 @@ class App(tk.Tk):
                 unit = sp["unit"]
                 sep = "" if unit in ("%", "/10") else " "
                 vl.configure(text=f"{fmt}{sep}{unit}")
-                ml.configure(text=self.tr("fuzzy_membership_prefix") + describe_fuzzy_value(k, v, lang=self.lang))
+                ml.configure(text=self.tr("fuzzy_membership_prefix") + describe_fuzzy_value(k, v))
                 refresh_preview()
 
             scale = tk.Scale(
@@ -827,7 +866,7 @@ class App(tk.Tk):
             unit = spec["unit"]
             sep = "" if unit in ("%", "/10") else " "
             val_lbl.configure(text=f"{fmt}{sep}{unit}")
-            mu_lbl.configure(text=self.tr("fuzzy_membership_prefix") + describe_fuzzy_value(key, init_v, lang=self.lang))
+            mu_lbl.configure(text=self.tr("fuzzy_membership_prefix") + describe_fuzzy_value(key, init_v))
 
         refresh_preview()
 
@@ -847,7 +886,7 @@ class App(tk.Tk):
     def _check_discriminating_then_finish(self):
         codes = self._collect_form_codes()
         dq = suggest_discriminating_questions(
-            codes, diseases=self.diseases, fuzzy_inputs=self.fuzzy_values, lang=self.lang
+            codes, diseases=self.diseases, fuzzy_inputs=self.fuzzy_values
         )
         if dq["needed"]:
             self.show_discriminating_step(dq)
@@ -946,7 +985,7 @@ class App(tk.Tk):
         self.current_view = ("finish", list(codes), dict(fuzzy_inputs) if fuzzy_inputs is not None else None)
         self._cancel_layout()
         self.photos = []
-        report = chan_doan(codes, self.diseases, fuzzy_inputs=fuzzy_inputs, lang=self.lang)
+        report = chan_doan(codes, self.diseases, fuzzy_inputs=fuzzy_inputs)
         self._clear(self.body)
         self._clear(self.footer)
 
@@ -1410,7 +1449,7 @@ class App(tk.Tk):
             for st in item["cf_steps"]:
                 sign = "+" if st["delta"] > 0 else ""
                 color = "#165c32" if st["delta"] > 0 else "#8a2c1c"
-                kind_lbl = evidence_kind_label(st["kind"], self.lang)
+                kind_lbl = EVIDENCE_KIND_LABELS.get(st["kind"], st["kind"])
                 rule_suffix = f" ({st['rule']})" if show_id else ""
                 line = self.tr(
                     "layer3_step",
@@ -1488,7 +1527,7 @@ class App(tk.Tk):
         tk.Label(parent, text=self.tr("fuzzy_detail_1"), bg=CARD, fg=ACCENT, font=("Segoe UI", 10, "bold")).pack(
             anchor="w", pady=(2, 2)
         )
-        for spec in get_fuzzy_specs(self.lang):
+        for spec in FUZZY_SPECS:
             key = spec["key"]
             val = fuzzy_rep["inputs"][key]
             mu_map = fuzzy_rep["memberships"][key]

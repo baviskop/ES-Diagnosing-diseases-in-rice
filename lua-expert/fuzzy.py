@@ -5,12 +5,9 @@ Triển khai đầy đủ 4 bước chuẩn của hệ suy diễn mờ Mamdani:
 2. Đánh giá luật mờ (MIN-MAX).
 3. Tổng hợp tập mờ đầu ra.
 4. Giải mờ theo phương pháp Trọng tâm (Centroid).
-Hỗ trợ đầy đủ 2 ngôn ngữ: tiếng Việt ('vi') và tiếng Anh ('en').
 """
 
 from __future__ import annotations
-
-from i18n import FUZZY_OUT_LABELS_EN, FUZZY_RULES_EN, FUZZY_SPECS_EN, group_label
 
 DEFAULT_FUZZY_INPUTS = {
     "ty_le_hai": 20.0,
@@ -98,28 +95,6 @@ OUTBREAK_TERMS = {
 }
 
 
-def get_fuzzy_specs(lang: str = "vi") -> list[dict]:
-    """Trả về danh sách thông số biến mờ đã địa phương hóa theo ngôn ngữ."""
-    if lang != "en":
-        return FUZZY_SPECS
-    localized = []
-    for spec in FUZZY_SPECS:
-        tr = FUZZY_SPECS_EN[spec["key"]]
-        localized.append(
-            {
-                **spec,
-                "title": tr["title"],
-                "unit": tr["unit"],
-                "why": tr["why"],
-                "terms": {
-                    t_key: (tr["terms"][t_key], shape)
-                    for t_key, (_lbl, shape) in spec["terms"].items()
-                },
-            }
-        )
-    return localized
-
-
 def trapmf(x: float, a: float, b: float, c: float, d: float) -> float:
     if x < a or x > d:
         return 0.0
@@ -160,9 +135,9 @@ def fuzzify_var(key: str, value: float) -> dict[str, float]:
     }
 
 
-def describe_fuzzy_value(key: str, value: float, lang: str = "vi") -> str:
+def describe_fuzzy_value(key: str, value: float) -> str:
     """Mô tả thân thiện độ phù hợp của giá trị mờ (theo %) ngay cạnh thanh trượt."""
-    spec = next(s for s in get_fuzzy_specs(lang) if s["key"] == key)
+    spec = SPEC_BY_KEY[key]
     mu_map = fuzzify_var(key, value)
     active = [
         (spec["terms"][term][0], mu)
@@ -230,31 +205,25 @@ def _defuzzify_centroid(
     rules: list,
     memberships: dict[str, dict[str, float]],
     out_terms: dict[str, tuple[str, tuple]],
-    out_kind: str,
-    lang: str = "vi",
     grid_steps: int = 200,
 ) -> tuple[float, list[dict]]:
     fired_rules = []
     term_strength: dict[str, float] = {t: 0.0 for t in out_terms}
 
-    for rule_id, conds, out_term, desc_vi in rules:
+    for rule_id, conds, out_term, desc in rules:
+        #min
         alpha = min(memberships[var][term] for var, term in conds)
         if alpha > 1e-4:
-            out_lbl = (
-                FUZZY_OUT_LABELS_EN[out_kind][out_term]
-                if lang == "en"
-                else out_terms[out_term][0]
-            )
-            desc = FUZZY_RULES_EN.get(rule_id, desc_vi) if lang == "en" else desc_vi
             fired_rules.append(
                 {
                     "rule": rule_id,
                     "alpha": round(alpha, 3),
                     "output_term": out_term,
-                    "output_label": out_lbl,
+                    "output_label": out_terms[out_term][0],
                     "description": desc,
                 }
             )
+            #max
             if alpha > term_strength[out_term]:
                 term_strength[out_term] = alpha
 
@@ -286,17 +255,14 @@ def _defuzzify_centroid(
 def _dominant_term(
     score: float,
     out_terms: dict[str, tuple[str, tuple]],
-    out_kind: str,
-    lang: str = "vi",
 ) -> tuple[str, str]:
     best_term = None
     best_mu = -1.0
-    for term, (label_vi, shape) in out_terms.items():
+    for term, (label, shape) in out_terms.items():
         mu = eval_mf(score, shape)
         if mu > best_mu:
             best_mu = mu
-            lbl = FUZZY_OUT_LABELS_EN[out_kind][term] if lang == "en" else label_vi
-            best_term = (term, lbl)
+            best_term = (term, label)
     return best_term
 
 
@@ -315,7 +281,6 @@ def infer_default_fuzzy(codes) -> dict[str, float]:
 def evaluate_fuzzy(
     fuzzy_inputs: dict[str, float] | None = None,
     codes=None,
-    lang: str = "vi",
 ) -> dict:
     is_custom = fuzzy_inputs is not None
     base = infer_default_fuzzy(codes)
@@ -328,53 +293,37 @@ def evaluate_fuzzy(
     memberships = {key: fuzzify_var(key, val) for key, val in raw.items()}
 
     severity_score, severity_fired = _defuzzify_centroid(
-        SEVERITY_RULES, memberships, SEVERITY_TERMS, "severity", lang=lang
+        SEVERITY_RULES, memberships, SEVERITY_TERMS
     )
     outbreak_score, outbreak_fired = _defuzzify_centroid(
-        OUTBREAK_RULES, memberships, OUTBREAK_TERMS, "outbreak", lang=lang
+        OUTBREAK_RULES, memberships, OUTBREAK_TERMS
     )
 
-    sev_term, sev_label = _dominant_term(severity_score, SEVERITY_TERMS, "severity", lang=lang)
-    out_term, out_label = _dominant_term(outbreak_score, OUTBREAK_TERMS, "outbreak", lang=lang)
+    sev_term, sev_label = _dominant_term(severity_score, SEVERITY_TERMS)
+    out_term, out_label = _dominant_term(outbreak_score, OUTBREAK_TERMS)
 
     context_facts = []
     if memberships["am_do"]["am_cao"] >= 0.45:
         pct = int(round(memberships["am_do"]["am_cao"] * 100))
-        lbl = (
-            f"High canopy humidity ({raw['am_do']:.0f}%, match {pct}%)"
-            if lang == "en"
-            else f"Độ ẩm tán lúa ở mức cao ({raw['am_do']:.0f}%, mức phù hợp {pct}%)"
-        )
+        lbl = f"Độ ẩm tán lúa ở mức cao ({raw['am_do']:.0f}%, mức phù hợp {pct}%)"
         context_facts.append(
             {"var": "am_do", "level": "am_cao", "mu": memberships["am_do"]["am_cao"], "label": lbl}
         )
     if memberships["mat_do_ray"]["day"] >= 0.45:
         pct = int(round(memberships["mat_do_ray"]["day"] * 100))
-        lbl = (
-            f"Dense brown planthopper population ({raw['mat_do_ray']:.0f}/hill, match {pct}%)"
-            if lang == "en"
-            else f"Mật độ rầy nâu dày vượt ngưỡng ({raw['mat_do_ray']:.0f} con/khóm, mức phù hợp {pct}%)"
-        )
+        lbl = f"Mật độ rầy nâu dày vượt ngưỡng ({raw['mat_do_ray']:.0f} con/khóm, mức phù hợp {pct}%)"
         context_facts.append(
             {"var": "mat_do_ray", "level": "day", "mu": memberships["mat_do_ray"]["day"], "label": lbl}
         )
     elif memberships["mat_do_ray"]["trung_binh"] >= 0.5:
         pct = int(round(memberships["mat_do_ray"]["trung_binh"] * 100))
-        lbl = (
-            f"Moderate brown planthopper presence ({raw['mat_do_ray']:.0f}/hill, match {pct}%)"
-            if lang == "en"
-            else f"Mật độ rầy nâu ở mức trung bình ({raw['mat_do_ray']:.0f} con/khóm, mức phù hợp {pct}%)"
-        )
+        lbl = f"Mật độ rầy nâu ở mức trung bình ({raw['mat_do_ray']:.0f} con/khóm, mức phù hợp {pct}%)"
         context_facts.append(
             {"var": "mat_do_ray", "level": "trung_binh", "mu": memberships["mat_do_ray"]["trung_binh"], "label": lbl}
         )
     if memberships["toc_do_lan"]["nhanh"] >= 0.5:
         pct = int(round(memberships["toc_do_lan"]["nhanh"] * 100))
-        lbl = (
-            f"Rapid field spread ({raw['toc_do_lan']:.1f}/10, match {pct}%)"
-            if lang == "en"
-            else f"Tốc độ lây lan trên ruộng nhanh ({raw['toc_do_lan']:.1f}/10, mức phù hợp {pct}%)"
-        )
+        lbl = f"Tốc độ lây lan trên ruộng nhanh ({raw['toc_do_lan']:.1f}/10, mức phù hợp {pct}%)"
         context_facts.append(
             {"var": "toc_do_lan", "level": "nhanh", "mu": memberships["toc_do_lan"]["nhanh"], "label": lbl}
         )
@@ -399,76 +348,8 @@ def fuzzy_action_guidance(
     group: str,
     severity_term: str,
     outbreak_term: str,
-    lang: str = "vi",
 ) -> dict:
     """Khuyến nghị hành động dựa trên Nhóm nguyên nhân + Mức độ nghiêm trọng + Nguy cơ bùng phát."""
-    grp_lbl = group_label(group, lang)
-    if lang == "en":
-        if group == "Phi sinh học":
-            if severity_term in ("nang", "rat_nang"):
-                return {
-                    "urgency": "Urgent soil/water correction (do NOT spray disease pesticides)",
-                    "summary": (
-                        "Severe abiotic stress. Correct water, soil acidity/salinity, or nutrition immediately "
-                        "(drain to aerate roots, flush salts/acid, or apply lime/nutrients); never spray fungicides or bactericides."
-                    ),
-                }
-            return {
-                "urgency": "Adjust water and nutrient management",
-                "summary": (
-                    "Mild to moderate abiotic disorder. Regulate water, balance soil lime or fertilizer, "
-                    "and check new root and leaf recovery after 5–7 days."
-                ),
-            }
-        if group == "Virus":
-            if severity_term in ("nang", "rat_nang") or outbreak_term == "cao":
-                return {
-                    "urgency": "Viral outbreak alert — Area-wide planthopper control",
-                    "summary": (
-                        "Viral infections have no chemical cure. Prioritize immediate brown planthopper control to protect nearby fields "
-                        "and uproot/bury infected clumps (consult plant protection officers if severe damage warrants replanting)."
-                    ),
-                }
-            return {
-                "urgency": "Remove early infection sources and monitor vectors",
-                "summary": (
-                    "Damage is still localized. Uproot and bury infected hills immediately, avoid adding nitrogen, "
-                    "and monitor brown planthopper counts every 2–3 days."
-                ),
-            }
-        if severity_term == "rat_nang":
-            return {
-                "urgency": "Immediate intervention required (well above threshold)",
-                "summary": (
-                    f"Critical severity with rapid spread risk. Stop nitrogen right away and apply targeted {grp_lbl.lower()} "
-                    "treatment following label directions, then re-inspect after 5–7 days."
-                ),
-            }
-        if severity_term == "nang" or (severity_term == "trung_binh" and outbreak_term == "cao"):
-            return {
-                "urgency": "Early targeted treatment recommended",
-                "summary": (
-                    f"This {grp_lbl.lower()} disease has reached action threshold or faces high outbreak risk. "
-                    "Combine stopping nitrogen, regulating field water, and applying recommended targeted control."
-                ),
-            }
-        if severity_term == "trung_binh":
-            return {
-                "urgency": "Cultural management and close 2–3 day monitoring",
-                "summary": (
-                    "Prioritize stopping nitrogen, improving field aeration, and checking lesions again in 2–3 days; "
-                    "spray only if spots keep expanding or humid overcast weather persists."
-                ),
-            }
-        return {
-            "urgency": "Monitor closely and manage culturally",
-            "summary": (
-                "Severity is still mild, so broad chemical spraying is not yet necessary. "
-                "Avoid excess nitrogen, remove isolated heavily damaged leaves, and scout the field regularly."
-            ),
-        }
-
-    # Tiếng Việt thuần
     if group == "Phi sinh học":
         if severity_term in ("nang", "rat_nang"):
             return {

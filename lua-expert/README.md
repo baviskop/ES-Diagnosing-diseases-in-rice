@@ -25,7 +25,7 @@ Python 3.10+ bỏ `collections.Mapping`. `engine.py` và `main.py` đã gán tư
 python tests/test_cases.py
 ```
 
-Bộ kiểm thử gồm 17 nhóm test bao phủ toàn bộ 18 bệnh, toán học MYCIN CF, Logic mờ Mamdani, quy tắc cứng chặn mâu thuẫn sinh học & an toàn BVTV, đồng nhiễm, hỏi phân biệt động và toàn vẹn cơ sở tri thức.
+Bộ kiểm thử gồm 18 nhóm test bao phủ toàn bộ 18 bệnh, toán học MYCIN CF, Logic mờ Mamdani, quy tắc cứng chặn mâu thuẫn sinh học & an toàn BVTV, đồng nhiễm, hỏi phân biệt động và toàn vẹn cơ sở tri thức.
 
 ## Kiến trúc Hệ chuyên gia lai
 
@@ -55,9 +55,8 @@ Bộ kiểm thử gồm 17 nhóm test bao phủ toàn bộ 18 bệnh, toán họ
   - **Nguy cơ bùng phát dịch (0–100)**: Thấp / Trung bình / Cao.
 - **Liên kết hai chiều (Hybrid)**: Các biến mờ vượt ngưỡng (như Độ ẩm cao, Mật độ rầy dày) tự nạp `FuzzyFact` vào Experta để bổ trợ CF, đồng thời kết quả giải mờ điều chỉnh trực tiếp ngưỡng hành động cho từng nhóm bệnh.
 
-### 3. Song ngữ Việt – Anh, Hỏi đáp thích ứng & Giải thích thân thiện (`main.py`, `i18n.py`, `questions.py`)
-- **Chuyển đổi ngôn ngữ tức thì (`Tiếng Việt | English`)**: Nút chuyển ngay trên thanh tiêu đề giúp đổi trọn vẹn giao diện, 59 triệu chứng, 18 bệnh, đánh giá mờ và giải thích mà không làm mất lựa chọn hiện tại.
-- **Hiển thị thân thiện**: Ẩn mặc định toàn bộ mã luật kỹ thuật (`T4_HARD_*`, `DAO_ON_LA__req_*`, `FM_*`) bằng mô tả tiếng Việt/Anh tự nhiên; có tùy chọn nhỏ *"Hiện mã quy tắc kỹ thuật"* ở góc mục giải thích để bật khi cần trình bày kỹ thuật/bảo vệ đồ án.
+### 3. Hỏi đáp thích ứng & Giải thích thân thiện (`main.py`, `questions.py`)
+- **Hiển thị thân thiện**: Ẩn mặc định toàn bộ mã luật kỹ thuật (`T4_HARD_*`, `DAO_ON_LA__req_*`, `FM_*`) bằng mô tả tiếng Việt tự nhiên; có tùy chọn nhỏ *"Hiện mã quy tắc kỹ thuật"* ở góc mục giải thích để bật khi cần trình bày kỹ thuật/bảo vệ đồ án.
 - **Bỏ qua thông minh**: Chọn giai đoạn *Mạ* hoặc *Đẻ nhánh* sẽ tự bỏ qua bước *Bông và hạt*.
 - **Hỏi phân biệt động**: Khi 2 bệnh bám sát điểm nhau hoặc chưa đủ điều kiện cứng, hệ thống tự chọn 1–4 triệu chứng then chốt còn thiếu để xác minh nhanh.
 - **Giải thích 3 chiều**: Lý do đặt câu hỏi ngay trên từng bước, truy vết 4 bước suy luận kèm diễn biến độ tin cậy, và đối chiếu lý do loại trừ các bệnh dễ nhầm.
